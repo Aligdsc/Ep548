@@ -1,0 +1,3934 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedMehdi - Gestion Médicale Complète</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #1a5276;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --gray-color: #95a5a6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo i {
+            font-size: 2.2rem;
+            color: var(--light-color);
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: #f1c40f;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            font-size: 0.9rem;
+        }
+        
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 3px;
+        }
+        
+        .auth-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .auth-section input {
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            width: 180px;
+        }
+        
+        .auth-section input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #219653;
+        }
+        
+        .btn-danger {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: white;
+            border: 1px solid white;
+        }
+        
+        .btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .btn-warning {
+            background-color: #f39c12;
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            background-color: #d68910;
+        }
+        
+        .btn-info {
+            background-color: #17a2b8;
+            color: white;
+        }
+        
+        .btn-info:hover {
+            background-color: #138496;
+        }
+        
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            list-style: none;
+            overflow-x: auto;
+        }
+        
+        .nav-tabs li {
+            flex: 1;
+            min-width: 180px;
+            text-align: center;
+        }
+        
+        .nav-tabs a {
+            display: block;
+            padding: 18px 15px;
+            color: var(--dark-color);
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-tabs a:hover {
+            background-color: #f8f9fa;
+            color: var(--secondary-color);
+        }
+        
+        .nav-tabs a.active {
+            color: var(--secondary-color);
+            border-bottom-color: var(--secondary-color);
+            background-color: #f0f8ff;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 25px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tab-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .tab-header h2 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .data-table th {
+            background-color: #f8f9fa;
+            color: var(--primary-color);
+            font-weight: 600;
+            text-align: left;
+            padding: 15px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .data-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .data-table tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .data-table .actions-cell {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .badge-success {
+            background-color: #d5f4e6;
+            color: var(--success-color);
+        }
+        
+        .badge-warning {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .badge-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .chart-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-top: 30px;
+            height: 400px;
+            position: relative;
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--success-color);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1001;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .notification.hidden {
+            display: none;
+        }
+        
+        .notification-warning {
+            background-color: #f39c12;
+        }
+        
+        .notification-danger {
+            background-color: var(--accent-color);
+        }
+        
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+        }
+        
+        .stat-card:nth-child(1) .stat-icon {
+            background-color: var(--secondary-color);
+        }
+        
+        .stat-card:nth-child(2) .stat-icon {
+            background-color: var(--success-color);
+        }
+        
+        .stat-card:nth-child(3) .stat-icon {
+            background-color: #f39c12;
+        }
+        
+        .stat-card:nth-child(4) .stat-icon {
+            background-color: var(--accent-color);
+        }
+        
+        .stat-info h3 {
+            font-size: 2rem;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+        
+        .stat-info p {
+            color: var(--gray-color);
+            font-size: 0.9rem;
+        }
+        
+        .help-section {
+            background-color: #f0f8ff;
+            border-left: 4px solid var(--secondary-color);
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 5px;
+        }
+        
+        .help-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        /* Styles pour le scanner et les images */
+        .scanner-section {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            border: 2px dashed #ddd;
+        }
+        
+        .scanner-container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        #reader {
+            width: 100%;
+            margin: 20px 0;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .image-upload-section {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            border: 1px solid #eee;
+        }
+        
+        .image-preview {
+            width: 100%;
+            max-width: 300px;
+            margin: 15px auto;
+            display: block;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+        }
+        
+        .image-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+        
+        .prescription-images {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .image-card {
+            width: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .image-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .image-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+        
+        .image-info {
+            padding: 10px;
+            background-color: white;
+        }
+        
+        .image-info h4 {
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+        
+        .image-info p {
+            font-size: 0.8rem;
+            color: var(--gray-color);
+        }
+        
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        .tab-button {
+            padding: 10px 20px;
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--dark-color);
+            transition: all 0.3s ease;
+        }
+        
+        .tab-button.active {
+            background-color: var(--secondary-color);
+            color: white;
+            border-color: var(--secondary-color);
+        }
+        
+        .content-tab {
+            display: none;
+        }
+        
+        .content-tab.active {
+            display: block;
+        }
+        
+        /* Modal pour changement de mot de passe */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: modalFadeIn 0.3s ease;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .modal-header h3 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--gray-color);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .close-modal:hover {
+            color: var(--accent-color);
+        }
+        
+        .password-strength {
+            height: 5px;
+            border-radius: 3px;
+            margin-top: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .password-strength.weak {
+            background-color: #e74c3c;
+            width: 25%;
+        }
+        
+        .password-strength.fair {
+            background-color: #f39c12;
+            width: 50%;
+        }
+        
+        .password-strength.good {
+            background-color: #3498db;
+            width: 75%;
+        }
+        
+        .password-strength.strong {
+            background-color: #27ae60;
+            width: 100%;
+        }
+        
+        .password-requirements {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: var(--gray-color);
+        }
+        
+        .requirement {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 5px;
+        }
+        
+        .requirement.valid {
+            color: var(--success-color);
+        }
+        
+        .requirement.invalid {
+            color: var(--gray-color);
+        }
+        
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 15px;
+            color: var(--light-color);
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section ul li a:hover {
+            color: white;
+        }
+        
+        @media (max-width: 992px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .nav-tabs li {
+                min-width: 160px;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .contact-info {
+                align-items: center;
+            }
+            
+            .auth-section {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .prescription-images {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .tab-content {
+                padding: 15px;
+            }
+            
+            .tab-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .data-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .scanner-container {
+                max-width: 100%;
+            }
+            
+            .image-card {
+                width: 100%;
+                max-width: 200px;
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header avec authentification -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <h1>Med<span>Mehdi</span></h1>
+            </div>
+            <div class="contact-info">
+                <a href="mailto:yakinekiki2010@gmail.com"><i class="fas fa-envelope"></i> yakinekiki2010@gmail.com</a>
+                <a href="tel:0672490611"><i class="fas fa-phone"></i> 06 72 49 06 11</a>
+                <div class="auth-section">
+                    <input type="text" id="username" placeholder="Nom d'utilisateur">
+                    <input type="password" id="password" placeholder="Mot de passe">
+                    <button class="btn btn-primary" id="loginBtn"><i class="fas fa-sign-in-alt"></i> Connexion</button>
+                    <button class="btn btn-outline" id="logoutBtn" style="display:none;"><i class="fas fa-sign-out-alt"></i> Déconnexion</button>
+                    <button class="btn btn-info" id="changePasswordBtn" style="display:none;"><i class="fas fa-key"></i> Modifier mot de passe</button>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Modal pour changer le mot de passe -->
+    <div id="changePasswordModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-key"></i> Modifier le mot de passe</h3>
+                <button class="close-modal" id="closePasswordModal">&times;</button>
+            </div>
+            
+            <div class="form-group">
+                <label for="currentPassword">Mot de passe actuel</label>
+                <input type="password" id="currentPassword" placeholder="Entrez votre mot de passe actuel">
+            </div>
+            
+            <div class="form-group">
+                <label for="newPassword">Nouveau mot de passe</label>
+                <input type="password" id="newPassword" placeholder="Entrez votre nouveau mot de passe">
+                <div class="password-strength" id="passwordStrength"></div>
+                <div class="password-requirements">
+                    <div class="requirement invalid" id="reqLength">
+                        <i class="fas fa-circle"></i> Au moins 8 caractères
+                    </div>
+                    <div class="requirement invalid" id="reqUppercase">
+                        <i class="fas fa-circle"></i> Au moins une majuscule
+                    </div>
+                    <div class="requirement invalid" id="reqLowercase">
+                        <i class="fas fa-circle"></i> Au moins une minuscule
+                    </div>
+                    <div class="requirement invalid" id="reqNumber">
+                        <i class="fas fa-circle"></i> Au moins un chiffre
+                    </div>
+                    <div class="requirement invalid" id="reqSpecial">
+                        <i class="fas fa-circle"></i> Au moins un caractère spécial
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="confirmPassword">Confirmer le nouveau mot de passe</label>
+                <input type="password" id="confirmPassword" placeholder="Confirmez votre nouveau mot de passe">
+                <div id="passwordMatch" style="margin-top: 5px; font-size: 0.9rem;"></div>
+            </div>
+            
+            <div class="form-group">
+                <button class="btn btn-success" id="saveNewPasswordBtn" style="width: 100%;">
+                    <i class="fas fa-save"></i> Enregistrer le nouveau mot de passe
+                </button>
+            </div>
+            
+            <div class="help-section" style="margin-top: 20px;">
+                <h4><i class="fas fa-lightbulb"></i> Conseils de sécurité :</h4>
+                <ul>
+                    <li>Utilisez un mot de passe unique que vous n'utilisez pas ailleurs</li>
+                    <li>Évitez les informations personnelles (date de naissance, nom, etc.)</li>
+                    <li>Changez votre mot de passe régulièrement</li>
+                    <li>Ne partagez jamais votre mot de passe</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Navigation par onglets -->
+    <nav>
+        <div class="container">
+            <ul class="nav-tabs">
+                <li><a href="#dashboard" class="active"><i class="fas fa-home"></i> Tableau de bord</a></li>
+                <li><a href="#epilepsy"><i class="fas fa-brain"></i> Gestion Épilepsie</a></li>
+                <li><a href="#medications"><i class="fas fa-pills"></i> Médicaments</a></li>
+                <li><a href="#doctors"><i class="fas fa-user-md"></i> Médecins</a></li>
+                <li><a href="#patients"><i class="fas fa-user-injured"></i> Patients</a></li>
+                <li><a href="#appointments"><i class="fas fa-calendar-check"></i> Rendez-vous</a></li>
+                <li><a href="#reports"><i class="fas fa-chart-bar"></i> Rapports</a></li>
+                <li><a href="#scanner"><i class="fas fa-camera"></i> Scanner Ordonnance</a></li>
+                <li><a href="#settings"><i class="fas fa-cog"></i> Paramètres</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Contenu principal -->
+    <div class="container">
+        <!-- Tableau de bord -->
+        <div id="dashboard" class="tab-content active">
+            <div class="tab-header">
+                <h2><i class="fas fa-tachometer-alt"></i> Tableau de bord MedMehdi</h2>
+                <div class="actions">
+                    <button class="btn btn-primary" id="refreshDashboard"><i class="fas fa-sync-alt"></i> Actualiser</button>
+                </div>
+            </div>
+            
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalSeizures">0</h3>
+                        <p>Crises enregistrées</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalAppointments">0</h3>
+                        <p>Rendez-vous aujourd'hui</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalMedications">0</h3>
+                        <p>Médicaments prescrits</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalPrescriptions">0</h3>
+                        <p>Ordonnances scannées</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="seizureChart"></canvas>
+            </div>
+            
+            <div class="help-section">
+                <h3><i class="fas fa-question-circle"></i> Aide Rapide</h3>
+                <p>Bienvenue dans MedMehdi - Système de gestion médicale. Utilisez les onglets ci-dessus pour naviguer entre les différentes sections de l'application.</p>
+                <p><strong>Nouveauté :</strong> Modifiez votre mot de passe dans l'onglet "Paramètres" ou via le bouton en haut à droite.</p>
+                <p><strong>Identifiants de démonstration:</strong> Utilisateur: "admin", Mot de passe: "MedMehdi2024!"</p>
+                <p><strong>Contact support:</strong> yakinekiki2010@gmail.com - 06 72 49 06 11</p>
+            </div>
+        </div>
+        
+        <!-- Gestion Épilepsie -->
+        <div id="epilepsy" class="tab-content">
+            <div class="tab-header">
+                <h2><i class="fas fa-brain"></i> Gestion des Crises d'Épilepsie</h2>
+                <div class="actions">
+                    <button class="btn btn-primary" id="addSeizureBtn"><i class="fas fa-plus"></i> Ajouter une crise</button>
+                    <button class="btn btn-success" id="exportDataBtn"><i class="fas fa-file-export"></i> Exporter</button>
+                    <button class="btn btn-success" id="importDataBtn"><i class="fas fa-file-import"></i> Importer</button>
+                    <button class="btn btn-danger" id="printDataBtn"><i class="fas fa-print"></i> Imprimer</button>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="seizureDate">Date de la crise</label>
+                    <input type="date" id="seizureDate">
+                </div>
+                <div class="form-group">
+                    <label for="seizureTime">Heure de la crise</label>
+                    <input type="time" id="seizureTime">
+                </div>
+                <div class="form-group">
+                    <label for="seizureDuration">Durée (minutes)</label>
+                    <input type="number" id="seizureDuration" min="1" max="60" value="2">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="seizureType">Type de crise</label>
+                    <select id="seizureType">
+                        <option value="tonico-clonique">Tonico-clonique généralisée</option>
+                        <option value="absence">Absence</option>
+                        <option value="myoclonique">Myoclonique</option>
+                        <option value="atone">Atonique</option>
+                        <option value="partielle">Partielle</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="seizureIntensity">Intensité (1-10)</label>
+                    <input type="range" id="seizureIntensity" min="1" max="10" value="5">
+                    <span id="intensityValue">5</span>
+                </div>
+                <div class="form-group">
+                    <label for="seizureTrigger">Déclencheur possible</label>
+                    <input type="text" id="seizureTrigger" placeholder="Stress, manque de sommeil, etc.">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="seizureNotes">Notes supplémentaires</label>
+                <textarea id="seizureNotes" placeholder="Décrivez les symptômes, l'environnement, les actions prises..."></textarea>
+            </div>
+            
+            <button class="btn btn-success" id="saveSeizureBtn"><i class="fas fa-save"></i> Enregistrer la crise</button>
+            
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Heure</th>
+                        <th>Type</th>
+                        <th>Durée</th>
+                        <th>Intensité</th>
+                        <th>Déclencheur</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="seizureTableBody">
+                    <!-- Les données seront ajoutées dynamiquement ici -->
+                </tbody>
+            </table>
+            
+            <div class="chart-container">
+                <canvas id="epilepsyChart"></canvas>
+            </div>
+        </div>
+        
+        <!-- Médicaments -->
+        <div id="medications" class="tab-content">
+            <div class="tab-header">
+                <h2><i class="fas fa-pills"></i> Gestion des Médicaments</h2>
+                <div class="actions">
+                    <button class="btn btn-primary" id="addMedicationBtn"><i class="fas fa-plus"></i> Ajouter un médicament</button>
+                    <button class="btn btn-warning" id="scanMedicationBtn"><i class="fas fa-camera"></i> Scanner depuis une ordonnance</button>
+                </div>
+            </div>
+            
+            <div class="tab-buttons">
+                <button class="tab-button active" data-tab="manual">Saisie manuelle</button>
+                <button class="tab-button" data-tab="fromScan">À partir d'un scan</button>
+                <button class="tab-button" data-tab="medicationImages">Images de médicaments</button>
+            </div>
+            
+            <!-- Onglet Saisie manuelle -->
+            <div id="manualTab" class="content-tab active">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="medicationName">Nom du médicament</label>
+                        <input type="text" id="medicationName" placeholder="Ex: Valproate de sodium">
+                    </div>
+                    <div class="form-group">
+                        <label for="medicationDosage">Dosage</label>
+                        <input type="text" id="medicationDosage" placeholder="Ex: 500mg">
+                    </div>
+                    <div class="form-group">
+                        <label for="medicationFrequency">Fréquence</label>
+                        <select id="medicationFrequency">
+                            <option value="quotidien">Quotidien</option>
+                            <option value="2 fois/jour">2 fois par jour</option>
+                            <option value="3 fois/jour">3 fois par jour</option>
+                            <option value="hebdomadaire">Hebdomadaire</option>
+                            <option value="au besoin">Au besoin</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="medicationStart">Date de début</label>
+                        <input type="date" id="medicationStart">
+                    </div>
+                    <div class="form-group">
+                        <label for="medicationEnd">Date de fin (si applicable)</label>
+                        <input type="date" id="medicationEnd">
+                    </div>
+                    <div class="form-group">
+                        <label for="medicationDoctor">Prescripteur</label>
+                        <input type="text" id="medicationDoctor" placeholder="Saisir le nom du médecin">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="medicationNotes">Notes</label>
+                    <textarea id="medicationNotes" placeholder="Effets secondaires, instructions spéciales..."></textarea>
+                </div>
+                
+                <button class="btn btn-success" id="saveMedicationBtn"><i class="fas fa-save"></i> Enregistrer le médicament</button>
+            </div>
+            
+            <!-- Onglet À partir d'un scan -->
+            <div id="fromScanTab" class="content-tab">
+                <div class="scanner-section">
+                    <h3><i class="fas fa-qrcode"></i> Médicament scanné depuis une ordonnance</h3>
+                    <p>Les informations suivantes ont été extraites d'une ordonnance scannée :</p>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="scannedMedicationName">Nom du médicament</label>
+                            <input type="text" id="scannedMedicationName" placeholder="Nom extrait du scan">
+                        </div>
+                        <div class="form-group">
+                            <label for="scannedMedicationDosage">Dosage</label>
+                            <input type="text" id="scannedMedicationDosage" placeholder="Dosage extrait">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="scannedMedicationFrequency">Fréquence</label>
+                            <input type="text" id="scannedMedicationFrequency" placeholder="Fréquence extraite">
+                        </div>
+                        <div class="form-group">
+                            <label for="scannedMedicationDuration">Durée du traitement</label>
+                            <input type="text" id="scannedMedicationDuration" placeholder="Durée extraite">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="scannedMedicationDoctor">Prescripteur (extrait)</label>
+                        <input type="text" id="scannedMedicationDoctor" placeholder="Nom du médecin extrait">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="scannedMedicationNotes">Notes additionnelles</label>
+                        <textarea id="scannedMedicationNotes" placeholder="Ajoutez des notes si nécessaire"></textarea>
+                    </div>
+                    
+                    <button class="btn btn-success" id="saveScannedMedicationBtn"><i class="fas fa-save"></i> Enregistrer ce médicament</button>
+                </div>
+            </div>
+            
+            <!-- Onglet Images de médicaments -->
+            <div id="medicationImagesTab" class="content-tab">
+                <div class="image-upload-section">
+                    <h3><i class="fas fa-images"></i> Images de médicaments</h3>
+                    <p>Ajoutez une photo du médicament pour référence visuelle :</p>
+                    
+                    <input type="file" id="medicationImageInput" accept="image/*" style="display: none;">
+                    <button class="btn btn-primary" id="selectImageBtn"><i class="fas fa-image"></i> Sélectionner une image</button>
+                    <button class="btn btn-warning" id="takePhotoBtn"><i class="fas fa-camera"></i> Prendre une photo</button>
+                    
+                    <div id="imagePreviewContainer" style="display: none;">
+                        <img id="medicationImagePreview" class="image-preview" src="" alt="Aperçu de l'image">
+                        <div class="image-actions">
+                            <button class="btn btn-danger" id="cancelImageBtn"><i class="fas fa-times"></i> Annuler</button>
+                            <button class="btn btn-success" id="saveImageBtn"><i class="fas fa-save"></i> Associer au médicament</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="medicationImagesGallery">
+                    <h4>Médicaments avec images</h4>
+                    <div class="prescription-images" id="medicationImagesList">
+                        <!-- Les images seront ajoutées dynamiquement ici -->
+                    </div>
+                </div>
+            </div>
+            
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Dosage</th>
+                        <th>Fréquence</th>
+                        <th>Début</th>
+                        <th>Fin</th>
+                        <th>Prescripteur</th>
+                        <th>Image</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="medicationTableBody">
+                    <!-- Les données seront ajoutées dynamiquement ici -->
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Médecins -->
+        <div id="doctors" class="tab-content">
+            <div class="tab-header">
+                <h2><i class="fas fa-user-md"></i> Gestion des Médecins</h2>
+                <div class="actions">
+                    <button class="btn btn-primary" id="addDoctorBtn"><i class="fas fa-plus"></i> Ajouter un médecin</button>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="doctorName">Nom complet</label>
+                    <input type="text" id="doctorName" placeholder="Ex: Dr. Jean Martin">
+                </div>
+                <div class="form-group">
+                    <label for="doctorSpecialty">Spécialité</label>
+                    <select id="doctorSpecialty">
+                        <option value="Neurologue">Neurologue</option>
+                        <option value="Généraliste">Médecin généraliste</option>
+                        <option value="Épileptologue">Épileptologue</option>
+                        <option value="Pédiatre">Pédiatre</option>
+                        <option value="Psychiatre">Psychiatre</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="doctorPhone">Téléphone</label>
+                    <input type="tel" id="doctorPhone" placeholder="Ex: 01 23 45 67 89">
+                </div>
+                <div class="form-group">
+                    <label for="doctorEmail">Email</label>
+                    <input type="email" id="doctorEmail" placeholder="exemple@clinique.fr">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="doctorAddress">Adresse du cabinet</label>
+                <textarea id="doctorAddress" placeholder="Adresse complète du cabinet médical"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="doctorNotes">Notes supplémentaires</label>
+                <textarea id="doctorNotes" placeholder="Informations complémentaires sur le médecin"></textarea>
+            </div>
+            
+            <button class="btn btn-success" id="saveDoctorBtn"><i class="fas fa-save"></i> Enregistrer le médecin</button>
+            
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Spécialité</th>
+                        <th>Téléphone</th>
+                        <th>Email</th>
+                        <th>Adresse</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="doctorTableBody">
+                    <!-- Les données seront ajoutées dynamiquement ici -->
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Patients -->
+        <div id="patients" class="tab-content">
+            <div class="tab-header">
+                <h2><i class="fas fa-user-injured"></i> Gestion des Patients</h2>
+                <div class="actions">
+                    <button class="btn btn-primary" id="addPatientBtn"><i class="fas fa-plus"></i> Ajouter un patient</button>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="patientName">Nom complet</label>
+                    <input type="text" id="patientName" placeholder="Ex: Marie Dupont">
+                </div>
+                <div class="form-group">
+                    <label for="patientBirthdate">Date de naissance</label>
+                    <input type="date" id="patientBirthdate">
+                </div>
+                <div class="form-group">
+                    <label for="patientGender">Sexe</label>
+                    <select id="patientGender">
+                        <option value="Féminin">Féminin</option>
+                        <option value="Masculin">Masculin</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="patientPhone">Téléphone</label>
+                    <input type="tel" id="patientPhone" placeholder="Ex: 06 12 34 56 78">
+                </div>
+                <div class="form-group">
+                    <label for="patientEmail">Email</label>
+                    <input type="email" id="patientEmail" placeholder="exemple@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="patientDoctor">Médecin traitant</label>
+                    <input type="text" id="patientDoctor" placeholder="Saisir le nom du médecin traitant">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="patientHistory">Antécédents médicaux</label>
+                <textarea id="patientHistory" placeholder="Antécédents, allergies, autres conditions..."></textarea>
+            </div>
+            
+            <button class="btn btn-success" id="savePatientBtn"><i class="fas fa-save"></i> Enregistrer le patient</button>
+            
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Date de naissance</th>
+                        <th>Sexe</th>
+                        <th>Téléphone</th>
+                        <th>Médecin traitant</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="patientTableBody">
+                    <!-- Les données seront ajoutées dynamiquement ici -->
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Rendez-vous -->
+        <div id="appointments" class="tab-content">
+            <div class="tab-header">
+                <h2><i class="fas fa-calendar-check"></i> Gestion des Rendez-vous</h2>
+                <div class="actions">
+                    <button class="btn btn-primary" id="addAppointmentBtn"><i class="fas fa-plus"></i> Ajouter un rendez-vous</button>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="appointmentPatient">Patient</label>
+                    <input type="text" id="appointmentPatient" placeholder="Saisir le nom du patient">
+                </div>
+                <div class="form-group">
+                    <label for="appointmentDoctor">Médecin</label>
+                    <input type="text" id="appointmentDoctor" placeholder="Saisir le nom du médecin">
+                </div>
+                <div class="form-group">
+                    <label for="appointmentDate">Date</label>
+                    <input type="date" id="appointmentDate">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="appointmentTime">Heure</label>
+                    <input type="time" id="appointmentTime">
+                </div>
+                <div class="form-group">
+                    <label for="appointmentDuration">Durée (minutes)</label>
+                    <input type="number" id="appointmentDuration" min="15" max="120" value="30">
+                </div>
+                <div class="form-group">
+                    <label for="appointmentType">Type de consultation</label>
+                    <select id="appointmentType">
+                        <option value="Consultation">Consultation</option>
+                        <option value="Suivi">Suivi</option>
+                        <option value="Urgence">Urgence</option>
+                        <option value="Téléconsultation">Téléconsultation</option>
+                        <option value="Contrôle">Contrôle</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="appointmentReason">Motif de la consultation</label>
+                <textarea id="appointmentReason" placeholder="Décrivez le motif de la consultation"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="appointmentNotification"> Activer la notification (SMS/Email) le jour du rendez-vous
+                </label>
+            </div>
+            
+            <button class="btn btn-success" id="saveAppointmentBtn"><i class="fas fa-save"></i> Enregistrer le rendez-vous</button>
+            
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Médecin</th>
+                        <th>Date</th>
+                        <th>Heure</th>
+                        <th>Type</th>
+                        <th>Motif</th>
+                        <th>Notification</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="appointmentTableBody">
+                    <!-- Les données seront ajoutées dynamiquement ici -->
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Rapports -->
+        <div id="reports" class="tab-content">
+            <div class="tab-header">
+                <h2><i class="fas fa-chart-bar"></i> Rapports et Statistiques</h2>
+                <div class="actions">
+                    <button class="btn btn-primary" id="generateReportBtn"><i class="fas fa-chart-line"></i> Générer rapport</button>
+                    <button class="btn btn-success" id="exportReportBtn"><i class="fas fa-file-pdf"></i> Exporter PDF</button>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="reportType">Type de rapport</label>
+                    <select id="reportType">
+                        <option value="seizures">Crises d'épilepsie</option>
+                        <option value="medications">Médicaments</option>
+                        <option value="appointments">Rendez-vous</option>
+                        <option value="patients">Patients</option>
+                        <option value="doctors">Médecins</option>
+                        <option value="prescriptions">Ordonnances scannées</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="reportPeriod">Période</label>
+                    <select id="reportPeriod">
+                        <option value="week">Cette semaine</option>
+                        <option value="month">Ce mois</option>
+                        <option value="quarter">Ce trimestre</option>
+                        <option value="year">Cette année</option>
+                        <option value="custom">Personnalisée</option>
+                    </select>
+                </div>
+                <div class="form-group" id="customDateRange" style="display:none;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reportStartDate">Du</label>
+                            <input type="date" id="reportStartDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="reportEndDate">Au</label>
+                            <input type="date" id="reportEndDate">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="reportChart"></canvas>
+            </div>
+            
+            <div id="reportSummary" style="margin-top: 30px; padding: 20px; background-color: #f8f9fa; border-radius: 5px;">
+                <h3>Résumé du rapport MedMehdi</h3>
+                <p>Générez un rapport pour voir les statistiques détaillées.</p>
+            </div>
+        </div>
+        
+        <!-- Scanner Ordonnance -->
+        <div id="scanner" class="tab-content">
+            <div class="tab-header">
+                <h2><i class="fas fa-camera"></i> Scanner Ordonnance et Médicaments</h2>
+                <div class="actions">
+                    <button class="btn btn-primary" id="startScannerBtn"><i class="fas fa-qrcode"></i> Démarrer le scanner</button>
+                    <button class="btn btn-danger" id="stopScannerBtn" style="display:none;"><i class="fas fa-stop"></i> Arrêter le scanner</button>
+                </div>
+            </div>
+            
+            <div class="tab-buttons">
+                <button class="tab-button active" data-tab="scanPrescription">Scanner ordonnance</button>
+                <button class="tab-button" data-tab="uploadPrescription">Télécharger image</button>
+                <button class="tab-button" data-tab="prescriptionHistory">Historique des scans</button>
+            </div>
+            
+            <!-- Onglet Scanner ordonnance -->
+            <div id="scanPrescriptionTab" class="content-tab active">
+                <div class="scanner-section">
+                    <h3><i class="fas fa-qrcode"></i> Scanner une ordonnance</h3>
+                    <p>Placez le code-barres ou le QR code de l'ordonnance devant la caméra :</p>
+                    
+                    <div class="scanner-container">
+                        <div id="reader"></div>
+                        <div id="scanResult" style="display:none; margin-top:20px; padding:15px; background-color:#e8f5e9; border-radius:5px;">
+                            <h4><i class="fas fa-check-circle"></i> Scan réussi !</h4>
+                            <p id="scanResultText"></p>
+                            <button class="btn btn-success" id="processScanBtn"><i class="fas fa-cogs"></i> Traiter les informations</button>
+                        </div>
+                    </div>
+                    
+                    <div class="help-section" style="margin-top: 20px;">
+                        <h4><i class="fas fa-lightbulb"></i> Conseils pour un bon scan :</h4>
+                        <ul>
+                            <li>Assurez-vous d'avoir un bon éclairage</li>
+                            <li>Maintenez l'ordonnance stable devant la caméra</li>
+                            <li>Approchez-vous suffisamment pour que le code soit net</li>
+                            <li>Évitez les reflets sur l'ordonnance</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Onglet Télécharger image -->
+            <div id="uploadPrescriptionTab" class="content-tab">
+                <div class="image-upload-section">
+                    <h3><i class="fas fa-file-upload"></i> Télécharger une image d'ordonnance</h3>
+                    <p>Importez une photo d'ordonnance depuis votre appareil :</p>
+                    
+                    <input type="file" id="prescriptionImageInput" accept="image/*" style="display: none;">
+                    <button class="btn btn-primary" id="selectPrescriptionImageBtn"><i class="fas fa-folder-open"></i> Sélectionner une image</button>
+                    <button class="btn btn-warning" id="takePrescriptionPhotoBtn"><i class="fas fa-camera"></i> Prendre une photo</button>
+                    
+                    <div id="prescriptionImagePreviewContainer" style="display: none; margin-top: 20px;">
+                        <h4>Aperçu de l'ordonnance :</h4>
+                        <img id="prescriptionImagePreview" class="image-preview" src="" alt="Aperçu de l'ordonnance">
+                        <div class="image-actions">
+                            <button class="btn btn-danger" id="cancelPrescriptionImageBtn"><i class="fas fa-times"></i> Annuler</button>
+                            <button class="btn btn-success" id="analyzePrescriptionBtn"><i class="fas fa-search"></i> Analyser l'ordonnance</button>
+                            <button class="btn btn-primary" id="savePrescriptionImageBtn"><i class="fas fa-save"></i> Enregistrer l'image</button>
+                        </div>
+                    </div>
+                    
+                    <div id="prescriptionAnalysisResult" style="display:none; margin-top:20px; padding:15px; background-color:#e3f2fd; border-radius:5px;">
+                        <h4><i class="fas fa-search"></i> Résultat de l'analyse :</h4>
+                        <div id="analysisResultContent"></div>
+                        <button class="btn btn-success" id="saveAnalysisResultBtn" style="margin-top:10px;"><i class="fas fa-save"></i> Enregistrer les informations</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Onglet Historique des scans -->
+            <div id="prescriptionHistoryTab" class="content-tab">
+                <h3><i class="fas fa-history"></i> Historique des ordonnances scannées</h3>
+                <p>Liste de toutes les ordonnances et médicaments scannés :</p>
+                
+                <div class="prescription-images" id="prescriptionHistoryList">
+                    <!-- Les images seront ajoutées dynamiquement ici -->
+                </div>
+                
+                <div id="noPrescriptionsMessage" style="text-align: center; padding: 40px; color: #95a5a6;">
+                    <i class="fas fa-file-medical-alt" style="font-size: 3rem; margin-bottom: 15px;"></i>
+                    <h4>Aucune ordonnance scannée</h4>
+                    <p>Utilisez le scanner ou téléchargez une image pour commencer.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Paramètres -->
+        <div id="settings" class="tab-content">
+            <div class="tab-header">
+                <h2><i class="fas fa-cog"></i> Paramètres du compte</h2>
+                <div class="actions">
+                    <button class="btn btn-primary" id="saveSettingsBtn"><i class="fas fa-save"></i> Enregistrer les paramètres</button>
+                </div>
+            </div>
+            
+            <div class="tab-buttons">
+                <button class="tab-button active" data-tab="accountSettings">Compte et sécurité</button>
+                <button class="tab-button" data-tab="notificationSettings">Notifications</button>
+                <button class="tab-button" data-tab="appSettings">Paramètres de l'application</button>
+            </div>
+            
+            <!-- Onglet Compte et sécurité -->
+            <div id="accountSettingsTab" class="content-tab active">
+                <div class="form-group">
+                    <h3><i class="fas fa-user-circle"></i> Informations du compte</h3>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="settingsUsername">Nom d'utilisateur</label>
+                        <input type="text" id="settingsUsername" placeholder="Nom d'utilisateur" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label for="settingsEmail">Email</label>
+                        <input type="email" id="settingsEmail" placeholder="Votre adresse email">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="settingsFullName">Nom complet</label>
+                        <input type="text" id="settingsFullName" placeholder="Votre nom complet">
+                    </div>
+                    <div class="form-group">
+                        <label for="settingsPhone">Téléphone</label>
+                        <input type="tel" id="settingsPhone" placeholder="Votre numéro de téléphone">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <h3><i class="fas fa-shield-alt"></i> Sécurité</h3>
+                </div>
+                
+                <div class="form-group">
+                    <button class="btn btn-info" id="openPasswordModalBtn" style="width: 100%;">
+                        <i class="fas fa-key"></i> Modifier le mot de passe
+                    </button>
+                </div>
+                
+                <div class="form-group">
+                    <label for="settingsSecurityQuestion">Question de sécurité</label>
+                    <select id="settingsSecurityQuestion">
+                        <option value="">Sélectionnez une question</option>
+                        <option value="mother_maiden">Nom de jeune fille de votre mère</option>
+                        <option value="pet_name">Nom de votre premier animal de compagnie</option>
+                        <option value="birth_city">Ville de naissance</option>
+                        <option value="school_name">Nom de votre première école</option>
+                        <option value="favorite_teacher">Nom de votre professeur préféré</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="settingsSecurityAnswer">Réponse à la question de sécurité</label>
+                    <input type="text" id="settingsSecurityAnswer" placeholder="Votre réponse">
+                </div>
+                
+                <div class="help-section">
+                    <h4><i class="fas fa-info-circle"></i> Informations de sécurité</h4>
+                    <p>Vos informations de sécurité sont utilisées pour vérifier votre identité en cas d'oubli de mot de passe.</p>
+                    <p>Nous recommandons de :</p>
+                    <ul>
+                        <li>Changer votre mot de passe tous les 3 mois</li>
+                        <li>Utiliser une question de sécurité personnelle</li>
+                        <li>Ne jamais partager vos informations de connexion</li>
+                        <li>Vous déconnecter après chaque session sur un ordinateur public</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Onglet Notifications -->
+            <div id="notificationSettingsTab" class="content-tab">
+                <div class="form-group">
+                    <h3><i class="fas fa-bell"></i> Paramètres de notification</h3>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="emailNotifications" checked>
+                        Notifications par email
+                    </label>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="smsNotifications">
+                        Notifications par SMS
+                    </label>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="appointmentReminders" checked>
+                        Rappels de rendez-vous
+                    </label>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="medicationReminders" checked>
+                        Rappels de médicaments
+                    </label>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="seizureReportReminders">
+                        Rapports hebdomadaires de crises
+                    </label>
+                </div>
+                
+                <div class="form-group">
+                    <label for="notificationTime">Heure des notifications quotidiennes</label>
+                    <input type="time" id="notificationTime" value="08:00">
+                </div>
+                
+                <div class="help-section">
+                    <h4><i class="fas fa-info-circle"></i> À propos des notifications</h4>
+                    <p>Les notifications vous aident à rester à jour avec vos informations médicales :</p>
+                    <ul>
+                        <li><strong>Rappels de rendez-vous</strong> : 24h et 1h avant chaque rendez-vous</li>
+                        <li><strong>Rappels de médicaments</strong> : Selon la fréquence prescrite</li>
+                        <li><strong>Rapports hebdomadaires</strong> : Résumé des crises de la semaine</li>
+                        <li><strong>Notifications système</strong> : Mises à jour importantes de l'application</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Onglet Paramètres de l'application -->
+            <div id="appSettingsTab" class="content-tab">
+                <div class="form-group">
+                    <h3><i class="fas fa-sliders-h"></i> Préférences de l'application</h3>
+                </div>
+                
+                <div class="form-group">
+                    <label for="language">Langue</label>
+                    <select id="language">
+                        <option value="fr" selected>Français</option>
+                        <option value="en">English</option>
+                        <option value="es">Español</option>
+                        <option value="ar">العربية</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="theme">Thème</label>
+                    <select id="theme">
+                        <option value="light" selected>Clair</option>
+                        <option value="dark">Sombre</option>
+                        <option value="auto">Automatique (selon l'appareil)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="dateFormat">Format de date</label>
+                    <select id="dateFormat">
+                        <option value="dd/mm/yyyy" selected>JJ/MM/AAAA</option>
+                        <option value="mm/dd/yyyy">MM/JJ/AAAA</option>
+                        <option value="yyyy-mm-dd">AAAA-MM-JJ</option>
+                    </select>
+                </div>
+                
+                .form-group {
+                    <label for="timeFormat">Format d'heure</label>
+                    <select id="timeFormat">
+                        <option value="24" selected>24 heures</option>
+                        <option value="12">12 heures (AM/PM)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="autoSave" checked>
+                        Sauvegarde automatique des formulaires
+                    </label>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="showTutorial">
+                        Afficher les conseils d'utilisation
+                    </label>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="exportBackup" checked>
+                        Sauvegarde automatique des données
+                    </label>
+                </div>
+                
+                <div class="form-group">
+                    <label for="backupFrequency">Fréquence de sauvegarde</label>
+                    <select id="backupFrequency">
+                        <option value="daily">Quotidienne</option>
+                        <option value="weekly" selected>Hebdomadaire</option>
+                        <option value="monthly">Mensuelle</option>
+                    </select>
+                </div>
+                
+                <div class="help-section">
+                    <h4><i class="fas fa-info-circle"></i> Gestion des données</h4>
+                    <p>Pour assurer la sécurité de vos données médicales :</p>
+                    <ul>
+                        <li>Les sauvegardes automatiques sont chiffrées</li>
+                        <li>Vous pouvez exporter manuellement vos données à tout moment</li>
+                        <li>Les données sont stockées localement sur votre appareil</li>
+                        <li>Nous recommandons des sauvegardes régulières</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notification -->
+    <div id="notification" class="notification hidden">
+        <i class="fas fa-bell"></i>
+        <span id="notificationText">Notification</span>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>MedMehdi</h3>
+                <p>Système de gestion médicale avec gestion de sécurité avancée.</p>
+                <p>Version 4.0</p>
+                <p>Contact: yakinekiki2010@gmail.com</p>
+                <p>Tél: 06 72 49 06 11</p>
+            </div>
+            <div class="footer-section">
+                <h3>Liens rapides</h3>
+                <ul>
+                    <li><a href="#dashboard">Tableau de bord</a></li>
+                    <li><a href="#medications">Médicaments</a></li>
+                    <li><a href="#scanner">Scanner ordonnance</a></li>
+                    <li><a href="#settings">Paramètres</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Sécurité</h3>
+                <ul>
+                    <li><i class="fas fa-key"></i> Mot de passe modifiable</li>
+                    <li><i class="fas fa-shield-alt"></i> Données chiffrées</li>
+                    <li><i class="fas fa-user-lock"></i> Authentification sécurisée</li>
+                    <li><i class="fas fa-history"></i> Historique des connexions</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Données de démonstration
+        let seizures = [
+            { id: 1, date: '2024-01-15', time: '14:30', type: 'tonico-clonique', duration: 3, intensity: 7, trigger: 'Stress', notes: 'Crise survenue après une journée stressante au travail.' },
+            { id: 2, date: '2024-01-10', time: '09:15', type: 'absence', duration: 1, intensity: 3, trigger: 'Manque de sommeil', notes: 'Crise brève le matin après une nuit courte.' },
+            { id: 3, date: '2024-01-05', time: '20:45', type: 'myoclonique', duration: 2, intensity: 5, trigger: 'Lumières clignotantes', notes: 'Crise lors du visionnage d\'un film avec effets lumineux.' }
+        ];
+        
+        let medications = [
+            { id: 1, name: 'Valproate de sodium', dosage: '500mg', frequency: '2 fois/jour', start: '2024-01-01', end: '', doctor: 'Dr. Martin', notes: 'À prendre avec les repas.', image: null },
+            { id: 2, name: 'Levetiracetam', dosage: '1000mg', frequency: '2 fois/jour', start: '2023-12-15', end: '', doctor: 'Dr. Lefevre', notes: 'Surveiller les sautes d\'humeur.', image: null }
+        ];
+        
+        let doctors = [
+            { id: 1, name: 'Dr. Jean Martin', specialty: 'Neurologue', phone: '01 23 45 67 89', email: 'martin@clinique.fr', address: '15 Rue de la Paix, 75002 Paris', notes: 'Spécialiste en épileptologie' },
+            { id: 2, name: 'Dr. Sophie Lefevre', specialty: 'Épileptologue', phone: '01 34 56 78 90', email: 'lefevre@hopital.fr', address: '22 Avenue des Champs-Élysées, 75008 Paris', notes: 'Consultations sur rendez-vous uniquement' }
+        ];
+        
+        let patients = [
+            { id: 1, name: 'Marie Dupont', birthdate: '1985-05-12', gender: 'Féminin', phone: '06 12 34 56 78', email: 'marie.dupont@email.com', doctor: 'Dr. Jean Martin', history: 'Épilepsie diagnostiquée en 2010. Allergie à la pénicilline.' },
+            { id: 2, name: 'Pierre Martin', birthdate: '1992-11-23', gender: 'Masculin', phone: '06 23 45 67 89', email: 'pierre.martin@email.com', doctor: 'Dr. Sophie Lefevre', history: 'Première crise en 2021. Aucune allergie connue.' }
+        ];
+        
+        let appointments = [
+            { id: 1, patient: 'Marie Dupont', doctor: 'Dr. Jean Martin', date: '2024-01-25', time: '10:30', duration: 30, type: 'Consultation', reason: 'Suivi traitement', notification: true },
+            { id: 2, patient: 'Pierre Martin', doctor: 'Dr. Sophie Lefevre', date: '2024-01-26', time: '14:00', duration: 45, type: 'Suivi', reason: 'Évaluation des crises récentes', notification: true }
+        ];
+        
+        let prescriptions = [
+            { id: 1, date: '2024-01-20', doctor: 'Dr. Jean Martin', patient: 'Marie Dupont', medications: ['Valproate de sodium 500mg'], image: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgZmlsbD0iI2YwZjhmZiIvPjx0ZXh0IHg9IjEwMCIgeT0iNzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzMzMyI+T3Jkb25uYW5jZTwvdGV4dD48dGV4dCB4PSIxMDAiIHk9Ijk1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM2NjYiPkRyLiBKZWFuIE1hcnRpbjwvdGV4dD48L3N2Zz4=', notes: 'Ordonnance pour traitement anti-épileptique' }
+        ];
+        
+        // Stockage des utilisateurs avec leurs mots de passe
+        let users = {
+            'admin': {
+                password: 'MedMehdi2024!',
+                email: 'admin@medmehdi.com',
+                fullName: 'Administrateur MedMehdi',
+                phone: '',
+                securityQuestion: '',
+                securityAnswer: '',
+                settings: {
+                    emailNotifications: true,
+                    smsNotifications: false,
+                    appointmentReminders: true,
+                    medicationReminders: true,
+                    seizureReportReminders: false,
+                    notificationTime: '08:00',
+                    language: 'fr',
+                    theme: 'light',
+                    dateFormat: 'dd/mm/yyyy',
+                    timeFormat: '24',
+                    autoSave: true,
+                    showTutorial: false,
+                    exportBackup: true,
+                    backupFrequency: 'weekly'
+                }
+            },
+            'medecin': {
+                password: 'Doctor123',
+                email: 'medecin@medmehdi.com',
+                fullName: 'Docteur MedMehdi',
+                phone: '',
+                securityQuestion: '',
+                securityAnswer: '',
+                settings: {
+                    emailNotifications: true,
+                    smsNotifications: true,
+                    appointmentReminders: true,
+                    medicationReminders: false,
+                    seizureReportReminders: true,
+                    notificationTime: '09:00',
+                    language: 'fr',
+                    theme: 'light',
+                    dateFormat: 'dd/mm/yyyy',
+                    timeFormat: '24',
+                    autoSave: true,
+                    showTutorial: false,
+                    exportBackup: true,
+                    backupFrequency: 'weekly'
+                }
+            },
+            'patient': {
+                password: 'Patient123',
+                email: 'patient@medmehdi.com',
+                fullName: 'Patient MedMehdi',
+                phone: '',
+                securityQuestion: '',
+                securityAnswer: '',
+                settings: {
+                    emailNotifications: true,
+                    smsNotifications: false,
+                    appointmentReminders: true,
+                    medicationReminders: true,
+                    seizureReportReminders: false,
+                    notificationTime: '08:00',
+                    language: 'fr',
+                    theme: 'light',
+                    dateFormat: 'dd/mm/yyyy',
+                    timeFormat: '24',
+                    autoSave: true,
+                    showTutorial: true,
+                    exportBackup: true,
+                    backupFrequency: 'weekly'
+                }
+            }
+        };
+        
+        let nextId = {
+            seizures: 4,
+            medications: 3,
+            doctors: 3,
+            patients: 3,
+            appointments: 3,
+            prescriptions: 2
+        };
+        
+        // État de l'application
+        let isLoggedIn = false;
+        let currentUser = null;
+        let html5QrCode = null;
+        let currentImage = null;
+        let charts = {};
+        
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Configuration des onglets de navigation
+            setupTabs();
+            
+            // Configuration des événements
+            setupEvents();
+            
+            // Initialisation des graphiques
+            initCharts();
+            
+            // Afficher les données de démonstration
+            loadDemoData();
+            
+            // Vérifier les rendez-vous du jour pour les notifications
+            checkTodaysAppointments();
+            
+            // Initialiser les onglets internes
+            initInternalTabs();
+            
+            // Charger les paramètres
+            loadSettings();
+            
+            // Désactiver les fonctionnalités jusqu'à la connexion
+            disableAppFeatures();
+        });
+        
+        function initInternalTabs() {
+            // Onglets dans la section médicaments
+            document.querySelectorAll('#medications .tab-button').forEach(button => {
+                button.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Retirer la classe active de tous les boutons
+                    document.querySelectorAll('#medications .tab-button').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    
+                    // Retirer la classe active de tous les onglets de contenu
+                    document.querySelectorAll('#medications .content-tab').forEach(tab => {
+                        tab.classList.remove('active');
+                    });
+                    
+                    // Activer le bouton cliqué
+                    this.classList.add('active');
+                    
+                    // Activer l'onglet correspondant
+                    document.getElementById(tabId + 'Tab').classList.add('active');
+                });
+            });
+            
+            // Onglets dans la section scanner
+            document.querySelectorAll('#scanner .tab-button').forEach(button => {
+                button.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Retirer la classe active de tous les boutons
+                    document.querySelectorAll('#scanner .tab-button').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    
+                    // Retirer la classe active de tous les onglets de contenu
+                    document.querySelectorAll('#scanner .content-tab').forEach(tab => {
+                        tab.classList.remove('active');
+                    });
+                    
+                    // Activer le bouton cliqué
+                    this.classList.add('active');
+                    
+                    // Activer l'onglet correspondant
+                    document.getElementById(tabId + 'Tab').classList.add('active');
+                    
+                    // Arrêter le scanner si on change d'onglet
+                    if (html5QrCode && tabId !== 'scanPrescription') {
+                        stopScanner();
+                    }
+                });
+            });
+            
+            // Onglets dans la section paramètres
+            document.querySelectorAll('#settings .tab-button').forEach(button => {
+                button.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Retirer la classe active de tous les boutons
+                    document.querySelectorAll('#settings .tab-button').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    
+                    // Retirer la classe active de tous les onglets de contenu
+                    document.querySelectorAll('#settings .content-tab').forEach(tab => {
+                        tab.classList.remove('active');
+                    });
+                    
+                    // Activer le bouton cliqué
+                    this.classList.add('active');
+                    
+                    // Activer l'onglet correspondant
+                    document.getElementById(tabId + 'Tab').classList.add('active');
+                });
+            });
+        }
+        
+        function setupTabs() {
+            const tabLinks = document.querySelectorAll('.nav-tabs a');
+            tabLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Retirer la classe active de tous les onglets
+                    tabLinks.forEach(tab => tab.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    
+                    // Activer l'onglet cliqué
+                    this.classList.add('active');
+                    const targetId = this.getAttribute('href').substring(1);
+                    document.getElementById(targetId).classList.add('active');
+                    
+                    // Actualiser les graphiques lorsque l'onglet est changé
+                    if (targetId === 'dashboard' || targetId === 'epilepsy' || targetId === 'reports') {
+                        setTimeout(() => {
+                            updateCharts();
+                        }, 100);
+                    }
+                    
+                    // Arrêter le scanner si on quitte l'onglet scanner
+                    if (targetId !== 'scanner' && html5QrCode) {
+                        stopScanner();
+                    }
+                });
+            });
+        }
+        
+        function setupEvents() {
+            // Connexion/Déconnexion
+            document.getElementById('loginBtn').addEventListener('click', login);
+            document.getElementById('logoutBtn').addEventListener('click', logout);
+            
+            // Changement de mot de passe
+            document.getElementById('changePasswordBtn').addEventListener('click', openPasswordModal);
+            document.getElementById('openPasswordModalBtn').addEventListener('click', openPasswordModal);
+            document.getElementById('closePasswordModal').addEventListener('click', closePasswordModal);
+            document.getElementById('saveNewPasswordBtn').addEventListener('click', saveNewPassword);
+            
+            // Validation du mot de passe
+            document.getElementById('newPassword').addEventListener('input', validatePassword);
+            document.getElementById('confirmPassword').addEventListener('input', checkPasswordMatch);
+            
+            // Gestion de l'épilepsie
+            document.getElementById('saveSeizureBtn').addEventListener('click', saveSeizure);
+            document.getElementById('addSeizureBtn').addEventListener('click', () => {
+                // Réinitialiser le formulaire
+                document.getElementById('seizureDate').value = new Date().toISOString().split('T')[0];
+                document.getElementById('seizureTime').value = new Date().toTimeString().substring(0, 5);
+                document.getElementById('seizureDuration').value = 2;
+                document.getElementById('seizureType').value = 'tonico-clonique';
+                document.getElementById('seizureIntensity').value = 5;
+                document.getElementById('intensityValue').textContent = 5;
+                document.getElementById('seizureTrigger').value = '';
+                document.getElementById('seizureNotes').value = '';
+                
+                // Afficher une notification
+                showNotification('Formulaire réinitialisé. Prêt à enregistrer une nouvelle crise.', 'success');
+            });
+            
+            document.getElementById('seizureIntensity').addEventListener('input', function() {
+                document.getElementById('intensityValue').textContent = this.value;
+            });
+            
+            document.getElementById('exportDataBtn').addEventListener('click', exportData);
+            document.getElementById('importDataBtn').addEventListener('click', importData);
+            document.getElementById('printDataBtn').addEventListener('click', printData);
+            
+            // Médicaments
+            document.getElementById('saveMedicationBtn').addEventListener('click', saveMedication);
+            document.getElementById('saveScannedMedicationBtn').addEventListener('click', saveScannedMedication);
+            document.getElementById('scanMedicationBtn').addEventListener('click', () => {
+                // Activer l'onglet scanner
+                document.querySelector('a[href="#scanner"]').click();
+            });
+            
+            document.getElementById('addMedicationBtn').addEventListener('click', () => {
+                document.getElementById('medicationName').value = '';
+                document.getElementById('medicationDosage').value = '';
+                document.getElementById('medicationFrequency').value = 'quotidien';
+                document.getElementById('medicationStart').value = new Date().toISOString().split('T')[0];
+                document.getElementById('medicationEnd').value = '';
+                document.getElementById('medicationDoctor').value = '';
+                document.getElementById('medicationNotes').value = '';
+                
+                // Activer l'onglet saisie manuelle
+                document.querySelector('#medications .tab-button[data-tab="manual"]').click();
+                
+                showNotification('Formulaire de médicament réinitialisé.', 'success');
+            });
+            
+            // Gestion des images de médicaments
+            document.getElementById('selectImageBtn').addEventListener('click', () => {
+                document.getElementById('medicationImageInput').click();
+            });
+            
+            document.getElementById('takePhotoBtn').addEventListener('click', takePhoto);
+            document.getElementById('cancelImageBtn').addEventListener('click', cancelImage);
+            document.getElementById('saveImageBtn').addEventListener('click', saveMedicationImage);
+            
+            document.getElementById('medicationImageInput').addEventListener('change', function(e) {
+                if (e.target.files && e.target.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        document.getElementById('medicationImagePreview').src = event.target.result;
+                        document.getElementById('imagePreviewContainer').style.display = 'block';
+                        currentImage = event.target.result;
+                    };
+                    reader.readAsDataURL(e.target.files[0]);
+                }
+            });
+            
+            // Médecins
+            document.getElementById('saveDoctorBtn').addEventListener('click', saveDoctor);
+            document.getElementById('addDoctorBtn').addEventListener('click', () => {
+                document.getElementById('doctorName').value = '';
+                document.getElementById('doctorSpecialty').value = 'Neurologue';
+                document.getElementById('doctorPhone').value = '';
+                document.getElementById('doctorEmail').value = '';
+                document.getElementById('doctorAddress').value = '';
+                document.getElementById('doctorNotes').value = '';
+                
+                showNotification('Formulaire de médecin réinitialisé.', 'success');
+            });
+            
+            // Patients
+            document.getElementById('savePatientBtn').addEventListener('click', savePatient);
+            document.getElementById('addPatientBtn').addEventListener('click', () => {
+                document.getElementById('patientName').value = '';
+                
+                // Date de naissance par défaut (il y a 30 ans)
+                const thirtyYearsAgo = new Date();
+                thirtyYearsAgo.setFullYear(thirtyYearsAgo.getFullYear() - 30);
+                document.getElementById('patientBirthdate').value = thirtyYearsAgo.toISOString().split('T')[0];
+                
+                document.getElementById('patientGender').value = 'Féminin';
+                document.getElementById('patientPhone').value = '';
+                document.getElementById('patientEmail').value = '';
+                document.getElementById('patientDoctor').value = '';
+                document.getElementById('patientHistory').value = '';
+                
+                showNotification('Formulaire de patient réinitialisé.', 'success');
+            });
+            
+            // Rendez-vous
+            document.getElementById('saveAppointmentBtn').addEventListener('click', saveAppointment);
+            document.getElementById('addAppointmentBtn').addEventListener('click', () => {
+                const tomorrow = new Date();
+                tomorrow.setDate(tomorrow.getDate() + 1);
+                
+                document.getElementById('appointmentPatient').value = '';
+                document.getElementById('appointmentDoctor').value = '';
+                document.getElementById('appointmentDate').value = tomorrow.toISOString().split('T')[0];
+                document.getElementById('appointmentTime').value = '09:00';
+                document.getElementById('appointmentDuration').value = 30;
+                document.getElementById('appointmentType').value = 'Consultation';
+                document.getElementById('appointmentReason').value = '';
+                document.getElementById('appointmentNotification').checked = true;
+                
+                showNotification('Formulaire de rendez-vous réinitialisé.', 'success');
+            });
+            
+            // Scanner
+            document.getElementById('startScannerBtn').addEventListener('click', startScanner);
+            document.getElementById('stopScannerBtn').addEventListener('click', stopScanner);
+            document.getElementById('processScanBtn').addEventListener('click', processScanResult);
+            
+            // Téléchargement d'image d'ordonnance
+            document.getElementById('selectPrescriptionImageBtn').addEventListener('click', () => {
+                document.getElementById('prescriptionImageInput').click();
+            });
+            
+            document.getElementById('takePrescriptionPhotoBtn').addEventListener('click', takePrescriptionPhoto);
+            document.getElementById('cancelPrescriptionImageBtn').addEventListener('click', cancelPrescriptionImage);
+            document.getElementById('analyzePrescriptionBtn').addEventListener('click', analyzePrescription);
+            document.getElementById('savePrescriptionImageBtn').addEventListener('click', savePrescriptionImage);
+            document.getElementById('saveAnalysisResultBtn').addEventListener('click', saveAnalysisResult);
+            
+            document.getElementById('prescriptionImageInput').addEventListener('change', function(e) {
+                if (e.target.files && e.target.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        document.getElementById('prescriptionImagePreview').src = event.target.result;
+                        document.getElementById('prescriptionImagePreviewContainer').style.display = 'block';
+                    };
+                    reader.readAsDataURL(e.target.files[0]);
+                }
+            });
+            
+            // Paramètres
+            document.getElementById('saveSettingsBtn').addEventListener('click', saveSettings);
+            
+            // Rapports
+            document.getElementById('generateReportBtn').addEventListener('click', generateReport);
+            document.getElementById('exportReportBtn').addEventListener('click', exportReport);
+            document.getElementById('reportPeriod').addEventListener('change', function() {
+                const customRange = document.getElementById('customDateRange');
+                if (this.value === 'custom') {
+                    customRange.style.display = 'block';
+                } else {
+                    customRange.style.display = 'none';
+                }
+            });
+            
+            // Tableau de bord
+            document.getElementById('refreshDashboard').addEventListener('click', updateDashboard);
+            
+            // Entrée pour la connexion
+            document.getElementById('password').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    login();
+                }
+            });
+            
+            // Fermer la modal en cliquant en dehors
+            document.getElementById('changePasswordModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closePasswordModal();
+                }
+            });
+        }
+        
+        function openPasswordModal() {
+            if (!isLoggedIn) {
+                showNotification('Veuillez vous connecter pour modifier votre mot de passe.', 'warning');
+                return;
+            }
+            
+            // Réinitialiser le formulaire
+            document.getElementById('currentPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+            document.getElementById('passwordStrength').className = 'password-strength';
+            document.getElementById('passwordMatch').innerHTML = '';
+            
+            // Réinitialiser les indicateurs de validation
+            document.querySelectorAll('.requirement').forEach(req => {
+                req.className = 'requirement invalid';
+                req.querySelector('i').className = 'fas fa-circle';
+            });
+            
+            // Afficher la modal
+            document.getElementById('changePasswordModal').style.display = 'flex';
+        }
+        
+        function closePasswordModal() {
+            document.getElementById('changePasswordModal').style.display = 'none';
+        }
+        
+        function validatePassword() {
+            const password = document.getElementById('newPassword').value;
+            const strengthBar = document.getElementById('passwordStrength');
+            
+            // Réinitialiser les indicateurs
+            let validCount = 0;
+            const requirements = {
+                length: password.length >= 8,
+                uppercase: /[A-Z]/.test(password),
+                lowercase: /[a-z]/.test(password),
+                number: /\d/.test(password),
+                special: /[!@#$%^&*(),.?":{}|<>]/.test(password)
+            };
+            
+            // Mettre à jour chaque indicateur
+            Object.keys(requirements).forEach((req, index) => {
+                const reqElement = document.getElementById(`req${req.charAt(0).toUpperCase() + req.slice(1)}`);
+                if (requirements[req]) {
+                    reqElement.className = 'requirement valid';
+                    reqElement.querySelector('i').className = 'fas fa-check-circle';
+                    validCount++;
+                } else {
+                    reqElement.className = 'requirement invalid';
+                    reqElement.querySelector('i').className = 'fas fa-circle';
+                }
+            });
+            
+            // Mettre à jour la barre de force
+            let strength = 'weak';
+            if (validCount <= 2) {
+                strength = 'weak';
+            } else if (validCount === 3) {
+                strength = 'fair';
+            } else if (validCount === 4) {
+                strength = 'good';
+            } else {
+                strength = 'strong';
+            }
+            
+            strengthBar.className = `password-strength ${strength}`;
+            
+            // Vérifier aussi la correspondance
+            checkPasswordMatch();
+        }
+        
+        function checkPasswordMatch() {
+            const password = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const matchElement = document.getElementById('passwordMatch');
+            
+            if (confirmPassword === '') {
+                matchElement.innerHTML = '';
+                return;
+            }
+            
+            if (password === confirmPassword) {
+                matchElement.innerHTML = '<span style="color:#27ae60;"><i class="fas fa-check-circle"></i> Les mots de passe correspondent</span>';
+            } else {
+                matchElement.innerHTML = '<span style="color:#e74c3c;"><i class="fas fa-times-circle"></i> Les mots de passe ne correspondent pas</span>';
+            }
+        }
+        
+        function saveNewPassword() {
+            if (!isLoggedIn) {
+                showNotification('Veuillez vous connecter pour modifier votre mot de passe.', 'warning');
+                return;
+            }
+            
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Validation
+            if (!currentPassword) {
+                showNotification('Veuillez saisir votre mot de passe actuel.', 'warning');
+                return;
+            }
+            
+            if (!newPassword) {
+                showNotification('Veuillez saisir un nouveau mot de passe.', 'warning');
+                return;
+            }
+            
+            if (newPassword.length < 8) {
+                showNotification('Le nouveau mot de passe doit contenir au moins 8 caractères.', 'warning');
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                showNotification('Les mots de passe ne correspondent pas.', 'warning');
+                return;
+            }
+            
+            // Vérifier le mot de passe actuel
+            if (users[currentUser].password !== currentPassword) {
+                showNotification('Le mot de passe actuel est incorrect.', 'danger');
+                return;
+            }
+            
+            // Vérifier que le nouveau mot de passe est différent de l'ancien
+            if (currentPassword === newPassword) {
+                showNotification('Le nouveau mot de passe doit être différent de l\'ancien.', 'warning');
+                return;
+            }
+            
+            // Vérifier la force du mot de passe
+            const requirements = {
+                uppercase: /[A-Z]/.test(newPassword),
+                lowercase: /[a-z]/.test(newPassword),
+                number: /\d/.test(newPassword),
+                special: /[!@#$%^&*(),.?":{}|<>]/.test(newPassword)
+            };
+            
+            const validRequirements = Object.values(requirements).filter(req => req).length;
+            if (validRequirements < 3) {
+                showNotification('Le mot de passe n\'est pas assez fort. Ajoutez des majuscules, minuscules, chiffres et caractères spéciaux.', 'warning');
+                return;
+            }
+            
+            // Mettre à jour le mot de passe
+            users[currentUser].password = newPassword;
+            
+            // Fermer la modal
+            closePasswordModal();
+            
+            // Afficher une notification de succès
+            showNotification('Mot de passe modifié avec succès!', 'success');
+            
+            // Déconnecter l'utilisateur pour qu'il se reconnecte avec le nouveau mot de passe
+            setTimeout(() => {
+                showNotification('Veuillez vous reconnecter avec votre nouveau mot de passe.', 'warning');
+                logout();
+            }, 2000);
+        }
+        
+        function loadSettings() {
+            // Cette fonction est appelée quand l'utilisateur se connecte
+            if (currentUser && users[currentUser]) {
+                const userSettings = users[currentUser];
+                
+                // Remplir les champs des paramètres
+                document.getElementById('settingsUsername').value = currentUser;
+                document.getElementById('settingsEmail').value = userSettings.email || '';
+                document.getElementById('settingsFullName').value = userSettings.fullName || '';
+                document.getElementById('settingsPhone').value = userSettings.phone || '';
+                document.getElementById('settingsSecurityQuestion').value = userSettings.securityQuestion || '';
+                document.getElementById('settingsSecurityAnswer').value = userSettings.securityAnswer || '';
+                
+                // Remplir les paramètres de notification
+                if (userSettings.settings) {
+                    document.getElementById('emailNotifications').checked = userSettings.settings.emailNotifications;
+                    document.getElementById('smsNotifications').checked = userSettings.settings.smsNotifications;
+                    document.getElementById('appointmentReminders').checked = userSettings.settings.appointmentReminders;
+                    document.getElementById('medicationReminders').checked = userSettings.settings.medicationReminders;
+                    document.getElementById('seizureReportReminders').checked = userSettings.settings.seizureReportReminders;
+                    document.getElementById('notificationTime').value = userSettings.settings.notificationTime;
+                    
+                    // Paramètres de l'application
+                    document.getElementById('language').value = userSettings.settings.language;
+                    document.getElementById('theme').value = userSettings.settings.theme;
+                    document.getElementById('dateFormat').value = userSettings.settings.dateFormat;
+                    document.getElementById('timeFormat').value = userSettings.settings.timeFormat;
+                    document.getElementById('autoSave').checked = userSettings.settings.autoSave;
+                    document.getElementById('showTutorial').checked = userSettings.settings.showTutorial;
+                    document.getElementById('exportBackup').checked = userSettings.settings.exportBackup;
+                    document.getElementById('backupFrequency').value = userSettings.settings.backupFrequency;
+                }
+            }
+        }
+        
+        function saveSettings() {
+            if (!isLoggedIn) {
+                showNotification('Veuillez vous connecter pour modifier les paramètres.', 'warning');
+                return;
+            }
+            
+            // Mettre à jour les informations utilisateur
+            users[currentUser].email = document.getElementById('settingsEmail').value;
+            users[currentUser].fullName = document.getElementById('settingsFullName').value;
+            users[currentUser].phone = document.getElementById('settingsPhone').value;
+            users[currentUser].securityQuestion = document.getElementById('settingsSecurityQuestion').value;
+            users[currentUser].securityAnswer = document.getElementById('settingsSecurityAnswer').value;
+            
+            // Mettre à jour les paramètres
+            users[currentUser].settings = {
+                emailNotifications: document.getElementById('emailNotifications').checked,
+                smsNotifications: document.getElementById('smsNotifications').checked,
+                appointmentReminders: document.getElementById('appointmentReminders').checked,
+                medicationReminders: document.getElementById('medicationReminders').checked,
+                seizureReportReminders: document.getElementById('seizureReportReminders').checked,
+                notificationTime: document.getElementById('notificationTime').value,
+                language: document.getElementById('language').value,
+                theme: document.getElementById('theme').value,
+                dateFormat: document.getElementById('dateFormat').value,
+                timeFormat: document.getElementById('timeFormat').value,
+                autoSave: document.getElementById('autoSave').checked,
+                showTutorial: document.getElementById('showTutorial').checked,
+                exportBackup: document.getElementById('exportBackup').checked,
+                backupFrequency: document.getElementById('backupFrequency').value
+            };
+            
+            showNotification('Paramètres enregistrés avec succès!', 'success');
+            
+            // Appliquer certains paramètres immédiatement
+            applySettings();
+        }
+        
+        function applySettings() {
+            if (!isLoggedIn || !users[currentUser].settings) return;
+            
+            const settings = users[currentUser].settings;
+            
+            // Appliquer le thème
+            if (settings.theme === 'dark') {
+                document.body.style.backgroundColor = '#2c3e50';
+                document.body.style.color = '#ecf0f1';
+            } else if (settings.theme === 'light') {
+                document.body.style.backgroundColor = '#f5f7fa';
+                document.body.style.color = '#333';
+            }
+            
+            // Afficher un message si le tutoriel est activé
+            if (settings.showTutorial) {
+                setTimeout(() => {
+                    showNotification('Conseil: Utilisez l\'onglet Paramètres pour personnaliser votre expérience.', 'success');
+                }, 3000);
+            }
+        }
+        
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Validation
+            if (!username || !password) {
+                showNotification('Veuillez saisir le nom d\'utilisateur et le mot de passe.', 'warning');
+                return;
+            }
+            
+            // Vérifier les identifiants
+            if (users[username] && users[username].password === password) {
+                isLoggedIn = true;
+                currentUser = username;
+                
+                // Mettre à jour l'interface
+                document.getElementById('loginBtn').style.display = 'none';
+                document.getElementById('logoutBtn').style.display = 'inline-flex';
+                document.getElementById('changePasswordBtn').style.display = 'inline-flex';
+                document.getElementById('username').style.display = 'none';
+                document.getElementById('password').style.display = 'none';
+                
+                showNotification('Connexion réussie! Bienvenue ' + username, 'success');
+                
+                // Activer toutes les fonctionnalités
+                enableAppFeatures();
+                
+                // Charger les paramètres de l'utilisateur
+                loadSettings();
+                
+                // Appliquer les paramètres
+                applySettings();
+                
+                // Mettre à jour le tableau de bord
+                updateDashboard();
+            } else {
+                showNotification('Nom d\'utilisateur ou mot de passe incorrect.', 'danger');
+            }
+        }
+        
+        function logout() {
+            isLoggedIn = false;
+            currentUser = null;
+            
+            // Mettre à jour l'interface
+            document.getElementById('loginBtn').style.display = 'inline-flex';
+            document.getElementById('logoutBtn').style.display = 'none';
+            document.getElementById('changePasswordBtn').style.display = 'none';
+            document.getElementById('username').style.display = 'block';
+            document.getElementById('password').style.display = 'block';
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            
+            showNotification('Déconnexion réussie.', 'success');
+            
+            // Désactiver les fonctionnalités
+            disableAppFeatures();
+            
+            // Arrêter le scanner si actif
+            if (html5QrCode) {
+                stopScanner();
+            }
+            
+            // Réinitialiser le thème
+            document.body.style.backgroundColor = '#f5f7fa';
+            document.body.style.color = '#333';
+        }
+        
+        function enableAppFeatures() {
+            // Activer tous les boutons et formulaires (compte admin)
+            const buttons = document.querySelectorAll('.btn:not(#loginBtn):not(#logoutBtn):not(#changePasswordBtn)');
+            buttons.forEach(btn => {
+                btn.disabled = false;
+                btn.style.opacity = '1';
+                btn.style.cursor = 'pointer';
+            });
+            
+            const inputs = document.querySelectorAll('input, select, textarea');
+            inputs.forEach(input => {
+                if (input.id !== 'username' && input.id !== 'password') {
+                    input.disabled = false;
+                }
+            });
+        }
+        
+        function disableAppFeatures() {
+            // Désactiver tous les boutons et formulaires sauf la connexion
+            const buttons = document.querySelectorAll('.btn:not(#loginBtn):not(#logoutBtn):not(#changePasswordBtn)');
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                btn.style.opacity = '0.6';
+                btn.style.cursor = 'not-allowed';
+            });
+            
+            const inputs = document.querySelectorAll('input, select, textarea');
+            inputs.forEach(input => {
+                if (input.id !== 'username' && input.id !== 'password') {
+                    input.disabled = true;
+                }
+            });
+        }
+        
+        function updateDashboard() {
+            // Mettre à jour les statistiques
+            document.getElementById('totalSeizures').textContent = seizures.length;
+            
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('totalAppointments').textContent = appointments.filter(a => a.date === today).length;
+            
+            document.getElementById('totalMedications').textContent = medications.length;
+            document.getElementById('totalPrescriptions').textContent = prescriptions.length;
+            
+            // Mettre à jour les graphiques
+            updateCharts();
+        }
+        
+        function loadDemoData() {
+            // Remplir les tables avec les données de démonstration
+            updateSeizureTable();
+            updateMedicationTable();
+            updateDoctorTable();
+            updatePatientTable();
+            updateAppointmentTable();
+            updatePrescriptionHistory();
+            
+            // Initialiser le tableau de bord
+            updateDashboard();
+        }
+        
+        // Fonctions pour les crises d'épilepsie
+        function updateSeizureTable() {
+            const tbody = document.getElementById('seizureTableBody');
+            tbody.innerHTML = '';
+            
+            seizures.forEach(seizure => {
+                const row = document.createElement('tr');
+                
+                // Déterminer la couleur du badge d'intensité
+                let intensityClass = 'badge-success';
+                if (seizure.intensity >= 7) intensityClass = 'badge-danger';
+                else if (seizure.intensity >= 5) intensityClass = 'badge-warning';
+                
+                row.innerHTML = `
+                    <td>${formatDate(seizure.date)}</td>
+                    <td>${seizure.time}</td>
+                    <td>${getSeizureTypeName(seizure.type)}</td>
+                    <td>${seizure.duration} min</td>
+                    <td><span class="badge ${intensityClass}">${seizure.intensity}/10</span></td>
+                    <td>${seizure.trigger || 'Non spécifié'}</td>
+                    <td class="actions-cell">
+                        <button class="btn btn-info btn-sm" onclick="viewSeizure(${seizure.id})"><i class="fas fa-eye"></i></button>
+                        <button class="btn btn-warning btn-sm" onclick="editSeizure(${seizure.id})"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteSeizure(${seizure.id})"><i class="fas fa-trash"></i></button>
+                    </td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+        
+        function saveSeizure() {
+            if (!isLoggedIn) {
+                showNotification('Veuillez vous connecter pour enregistrer une crise.', 'warning');
+                return;
+            }
+            
+            const seizure = {
+                id: nextId.seizures++,
+                date: document.getElementById('seizureDate').value,
+                time: document.getElementById('seizureTime').value,
+                type: document.getElementById('seizureType').value,
+                duration: parseInt(document.getElementById('seizureDuration').value),
+                intensity: parseInt(document.getElementById('seizureIntensity').value),
+                trigger: document.getElementById('seizureTrigger').value,
+                notes: document.getElementById('seizureNotes').value
+            };
+            
+            // Validation
+            if (!seizure.date || !seizure.time) {
+                showNotification('Veuillez remplir la date et l\'heure de la crise.', 'warning');
+                return;
+            }
+            
+            seizures.push(seizure);
+            updateSeizureTable();
+            updateCharts();
+            updateDashboard();
+            
+            // Réinitialiser le formulaire
+            document.getElementById('seizureDate').value = new Date().toISOString().split('T')[0];
+            document.getElementById('seizureTime').value = new Date().toTimeString().substring(0, 5);
+            document.getElementById('seizureDuration').value = 2;
+            document.getElementById('seizureIntensity').value = 5;
+            document.getElementById('intensityValue').textContent = 5;
+            document.getElementById('seizureTrigger').value = '';
+            document.getElementById('seizureNotes').value = '';
+            
+            showNotification('Crise enregistrée avec succès!', 'success');
+        }
+        
+        function deleteSeizure(id) {
+            if (!isLoggedIn) {
+                showNotification('Veuillez vous connecter pour supprimer une crise.', 'warning');
+                return;
+            }
+            
+            if (confirm('Êtes-vous sûr de vouloir supprimer cette crise ?')) {
+                seizures = seizures.filter(s => s.id !== id);
+                updateSeizureTable();
+                updateCharts();
+                updateDashboard();
+                showNotification('Crise supprimée avec succès!', 'success');
+            }
+        }
+        
+        // Fonctions pour les médicaments
+        function updateMedicationTable() {
+            const tbody = document.getElementById('medicationTableBody');
+            tbody.innerHTML = '';
+            
+            medications.forEach(med => {
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>${med.name}</td>
+                    <td>${med.dosage}</td>
+                    <td>${med.frequency}</td>
+                    <td>${formatDate(med.start)}</td>
+                    <td>${med.end ? formatDate(med.end) : 'En cours'}</td>
+                    <td>${med.doctor}</td>
+                    <td>${med.image ? '<i class="fas fa-image text-success"></i>' : '<i class="fas fa-times text-muted"></i>'}</td>
+                    <td class="actions-cell">
+                        <button class="btn btn-info btn-sm" onclick="viewMedication(${med.id})"><i class="fas fa-eye"></i></button>
+                        <button class="btn btn-warning btn-sm" onclick="editMedication(${med.id})"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteMedication(${med.id})"><i class="fas fa-trash"></i></button>
+                    </td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+            
+            // Mettre à jour la galerie d'images
+            updateMedicationImages();
+        }
+        
+        function saveMedication() {
+            if (!isLoggedIn) {
+                showNotification('Veuillez vous connecter pour enregistrer un médicament.', 'warning');
+                return;
+            }
+            
+            const medication = {
+                id: nextId.medications++,
+                name: document.getElementById('medicationName').value,
+                dosage: document.getElementById('medicationDosage').value,
+                frequency: document.getElementById('medicationFrequency').value,
+                start: document.getElementById('medicationStart').value,
+                end: document.getElementById('medicationEnd').value,
+                doctor: document.getElementById('medicationDoctor').value,
+                notes: document.getElementById('medicationNotes').value,
+                image: currentImage
+            };
+            
+            // Validation
+            if (!medication.name || !medication.dosage) {
+                showNotification('Veuillez remplir le nom et le dosage du médicament.', 'warning');
+                return;
+            }
+            
+            medications.push(medication);
+            updateMedicationTable();
+            updateDashboard();
+            
+            // Réinitialiser
+            currentImage = null;
+            document.getElementById('medicationName').value = '';
+            document.getElementById('medicationDosage').value = '';
+            document.getElementById('medicationStart').value = new Date().toISOString().split('T')[0];
+            document.getElementById('medicationEnd').value = '';
+            document.getElementById('medicationDoctor').value = '';
+            document.getElementById('medicationNotes').value = '';
+            document.getElementById('imagePreviewContainer').style.display = 'none';
+            
+            showNotification('Médicament enregistré avec succès!', 'success');
+        }
+        
+        function deleteMedication(id) {
+            if (!isLoggedIn) {
+                showNotification('Veuillez vous connecter pour supprimer un médicament.', 'warning');
+                return;
+            }
+            
+            if (confirm('Êtes-vous sûr de vouloir supprimer ce médicament ?')) {
+                medications = medications.filter(m => m.id !== id);
+                updateMedicationTable();
+                updateDashboard();
+                showNotification('Médicament supprimé avec succès!', 'success');
+            }
+        }
+        
+        // Fonctions pour les médecins
+        function updateDoctorTable() {
+            const tbody = document.getElementById('doctorTableBody');
+            tbody.innerHTML = '';
+            
+            doctors.forEach(doctor => {
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>${doctor.name}</td>
+                    <td>${doctor.specialty}</td>
+                    <td>${doctor.phone}</td>
+                    <td>${doctor.email}</td>
+                    <td>${doctor.address.substring(0, 50)}${doctor.address.length > 50 ? '...' : ''}</td>
+                    <td class="actions-cell">
+                        <button class="btn btn-info btn-sm" onclick="viewDoctor(${doctor.id})"><i class="fas fa-eye"></i></button>
+                        <button class="btn btn-warning btn-sm" onclick="editDoctor(${doctor.id})"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteDoctor(${doctor.id})"><i class="fas fa-trash"></i></button>
+                    </td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+        
+        function saveDoctor() {
+            if (!isLoggedIn) {
+                showNotification('Veuillez vous connecter pour enregistrer un médecin.', 'warning');
+                return;
+            }
+            
+            const doctor = {
+                id: nextId.doctors++,
+                name: document.getElementById('doctorName').value,
+                specialty: document.getElementById('doctorSpecialty').value,
+                phone: document.getElementById('doctorPhone').value,
+                email: document.getElementById('doctorEmail').value,
+                address: document.getElementById('doctorAddress').value,
+                notes: document.getElementById('doctorNotes').value
+            };
+            
+            // Validation
+            if (!doctor.name || !doctor.specialty) {
+                showNotification('Veuillez remplir le nom et la spécialité du médecin.', 'warning');
+                return;
+            }
+            
+            doctors.push(doctor);
+            updateDoctorTable();
+            
+            // Réinitialiser le formulaire
+            document.getElementById('doctorName').value = '';
+            document.getElementById('doctorPhone').value = '';
+            document.getElementById('doctorEmail').value = '';
+            document.getElementById('doctorAddress').value = '';
+            document.getElementById('doctorNotes').value = '';
+            
+            showNotification('Médecin enregistré avec succès!', 'success');
+        }
+        
+        function deleteDoctor(id) {
+            if (!isLoggedIn) {
+                showNotification('Veuillez vous connecter pour supprimer un médecin.', 'warning');
+                return;
+            }
+            
+            if (confirm('Êtes-vous sûr de vouloir supprimer ce médecin ?')) {
+                doctors = doctors.filter(d => d.id !== id);
+                updateDoctorTable();
+                showNotification('Médecin supprimé avec succès!', 'success');
+            }
+        }
+        
+        // Fonctions pour les patients
+        function updatePatientTable() {
+            const tbody = document.getElementById('patientTableBody');
+            tbody.innerHTML = '';
+            
+            patients.forEach(patient => {
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>${patient.name}</td>
+                    <td>${formatDate(patient.birthdate)}</td>
+                    <td>${patient.gender}</td>
+                    <td>${patient.phone}</td>
+                    <td>${patient.doctor}</td>
+                    <td class="actions-cell">
+                        <button class="btn btn-info btn-sm" onclick="viewPatient(${patient.id})"><i class="fas fa-eye"></i></button>
+                        <button class="btn btn-warning btn-sm" onclick="editPatient(${patient.id})"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-danger btn-sm" onclick="deletePatient(${patient.id})"><i class="fas fa-trash"></i></button>
+                    </td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+        
+        function savePatient() {
+            if (!isLoggedIn) {
+                showNotification('Veuillez vous connecter pour enregistrer un patient.', 'warning');
+                return;
+            }
+            
+            const patient = {
+                id: nextId.patients++,
+                name: document.getElementById('patientName').value,
+                birthdate: document.getElementById('patientBirthdate').value,
+                gender: document.getElementById('patientGender').value,
+                phone: document.getElementById('patientPhone').value,
+                email: document.getElementById('patientEmail').value,
+                doctor: document.getElementById('patientDoctor').value,
+                history: document.getElementById('patientHistory').value
+            };
+            
+            // Validation
+            if (!patient.name || !patient.birthdate) {
+                showNotification('Veuillez remplir le nom et la date de naissance du patient.', 'warning');
+                return;
+            }
+            
+            patients.push(patient);
+            updatePatientTable();
+            
+            // Réinitialiser le formulaire
+            document.getElementById('patientName').value = '';
+            document.getElementById('patientPhone').value = '';
+            document.getElementById('patientEmail').value = '';
+            document.getElementById('patientDoctor').value = '';
+            document.getElementById('patientHistory').value = '';
+            
+            showNotification('Patient enregistré avec succès!', 'success');
+        }
+        
+        function deletePatient(id) {
+            if (!isLoggedIn) {
+                showNotification('Veuillez vous connecter pour supprimer un patient.', 'warning');
+                return;
+            }
+            
+            if (confirm('Êtes-vous sûr de vouloir supprimer ce patient ?')) {
+                patients = patients.filter(p => p.id !== id);
+                updatePatientTable();
+                showNotification('Patient supprimé avec succès!', 'success');
+            }
+        }
+        
+        // Fonctions pour les rendez-vous
+        function updateAppointmentTable() {
+            const tbody = document.getElementById('appointmentTableBody');
+            tbody.innerHTML = '';
+            
+            // Trier par date et heure
+            const sortedAppointments = [...appointments].sort((a, b) => {
+                const dateA = new Date(`${a.date}T${a.time}`);
+                const dateB = new Date(`${b.date}T${b.time}`);
+                return dateA - dateB;
+            });
+            
+            sortedAppointments.forEach(appointment => {
+                const row = document.createElement('tr');
+                
+                // Vérifier si le rendez-vous est aujourd'hui
+                const today = new Date().toISOString().split('T')[0];
+                const isToday = appointment.date === today;
+                const rowClass = isToday ? 'bg-warning-light' : '';
+                
+                row.innerHTML = `
+                    <td class="${rowClass}">${appointment.patient}</td>
+                    <td>${appointment.doctor}</td>
+                    <td>${formatDate(appointment.date)}</td>
+                    <td>${appointment.time}</td>
+                    <td>${appointment.type}</td>
+                    <td>${appointment.reason.substring(0, 50)}${appointment.reason.length > 50 ? '...' : ''}</td>
+                    <td>${appointment.notification ? '<i class="fas fa-bell text-success"></i>' : '<i class="fas fa-bell-slash text-muted"></i>'}</td>
+                    <td class="actions-cell">
+                        <button class="btn btn-info btn-sm" onclick="viewAppointment(${appointment.id})"><i class="fas fa-eye"></i></button>
+                        <button class="btn btn-warning btn-sm" onclick="editAppointment(${appointment.id})"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteAppointment(${appointment.id})"><i class="fas fa-trash"></i></button>
+                    </td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+        
+        function saveAppointment() {
+            if (!isLoggedIn) {
+                showNotification('Veuillez vous connecter pour enregistrer un rendez-vous.', 'warning');
+                return;
+            }
+            
+            const appointment = {
+                id: nextId.appointments++,
+                patient: document.getElementById('appointmentPatient').value,
+                doctor: document.getElementById('appointmentDoctor').value,
+                date: document.getElementById('appointmentDate').value,
+                time: document.getElementById('appointmentTime').value,
+                duration: parseInt(document.getElementById('appointmentDuration').value),
+                type: document.getElementById('appointmentType').value,
+                reason: document.getElementById('appointmentReason').value,
+                notification: document.getElementById('appointmentNotification').checked
+            };
+            
+            // Validation
+            if (!appointment.patient || !appointment.doctor || !appointment.date || !appointment.time) {
+                showNotification('Veuillez remplir tous les champs obligatoires.', 'warning');
+                return;
+            }
+            
+            appointments.push(appointment);
+            updateAppointmentTable();
+            updateDashboard();
+            
+            // Réinitialiser le formulaire
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            
+            document.getElementById('appointmentPatient').value = '';
+            document.getElementById('appointmentDoctor').value = '';
+            document.getElementById('appointmentDate').value = tomorrow.toISOString().split('T')[0];
+            document.getElementById('appointmentTime').value = '09:00';
+            document.getElementById('appointmentDuration').value = 30;
+            document.getElementById('appointmentReason').value = '';
+            document.getElementById('appointmentNotification').checked = true;
+            
+            showNotification('Rendez-vous enregistré avec succès!', 'success');
+        }
+        
+        function deleteAppointment(id) {
+            if (!isLoggedIn) {
+                showNotification('Veuillez vous connecter pour supprimer un rendez-vous.', 'warning');
+                return;
+            }
+            
+            if (confirm('Êtes-vous sûr de vouloir supprimer ce rendez-vous ?')) {
+                appointments = appointments.filter(a => a.id !== id);
+                updateAppointmentTable();
+                updateDashboard();
+                showNotification('Rendez-vous supprimé avec succès!', 'success');
+            }
+        }
+        
+        // Fonctions pour l'historique des prescriptions
+        function updatePrescriptionHistory() {
+            const container = document.getElementById('prescriptionHistoryList');
+            const noPrescriptionsMsg = document.getElementById('noPrescriptionsMessage');
+            
+            if (prescriptions.length === 0) {
+                container.innerHTML = '';
+                noPrescriptionsMsg.style.display = 'block';
+                return;
+            }
+            
+            noPrescriptionsMsg.style.display = 'none';
+            container.innerHTML = '';
+            
+            prescriptions.forEach(prescription => {
+                const card = document.createElement('div');
+                card.className = 'image-card';
+                
+                card.innerHTML = `
+                    <img src="${prescription.image}" alt="Ordonnance ${prescription.id}">
+                    <div class="image-info">
+                        <h4>Ordonnance #${prescription.id}</h4>
+                        <p><strong>Date:</strong> ${formatDate(prescription.date)}</p>
+                        <p><strong>Médecin:</strong> ${prescription.doctor}</p>
+                        <p><strong>Patient:</strong> ${prescription.patient}</p>
+                        <div class="actions-cell" style="margin-top:10px;">
+                            <button class="btn btn-info btn-sm" onclick="viewPrescription(${prescription.id})"><i class="fas fa-eye"></i></button>
+                            <button class="btn btn-danger btn-sm" onclick="deletePrescription(${prescription.id})"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+        
+        function savePrescriptionImage() {
+            if (!isLoggedIn) {
+                showNotification('Veuillez vous connecter pour enregistrer une ordonnance.', 'warning');
+                return;
+            }
+            
+            const image = document.getElementById('prescriptionImagePreview').src;
+            
+            if (!image) {
+                showNotification('Veuillez d\'abord sélectionner une image.', 'warning');
+                return;
+            }
+            
+            const prescription = {
+                id: nextId.prescriptions++,
+                date: new Date().toISOString().split('T')[0],
+                doctor: 'Dr. Inconnu',
+                patient: 'Patient inconnu',
+                medications: [],
+                image: image,
+                notes: 'Ordonnance scannée manuellement'
+            };
+            
+            prescriptions.push(prescription);
+            updatePrescriptionHistory();
+            updateDashboard();
+            
+            // Réinitialiser
+            document.getElementById('prescriptionImagePreviewContainer').style.display = 'none';
+            document.getElementById('prescriptionImagePreview').src = '';
+            
+            showNotification('Ordonnance enregistrée avec succès!', 'success');
+        }
+        
+        // Fonctions pour les graphiques
+        function initCharts() {
+            // Graphique pour le tableau de bord
+            const ctx1 = document.getElementById('seizureChart').getContext('2d');
+            charts.seizureChart = new Chart(ctx1, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Jun'],
+                    datasets: [{
+                        label: 'Crises par mois',
+                        data: [3, 2, 4, 1, 3, 2],
+                        borderColor: '#3498db',
+                        backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                        borderWidth: 2,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Évolution des crises d\'épilepsie'
+                        }
+                    }
+                }
+            });
+            
+            // Graphique pour l'épilepsie
+            const ctx2 = document.getElementById('epilepsyChart').getContext('2d');
+            charts.epilepsyChart = new Chart(ctx2, {
+                type: 'bar',
+                data: {
+                    labels: ['Tonico-clonique', 'Absence', 'Myoclonique', 'Atonique', 'Partielle'],
+                    datasets: [{
+                        label: 'Nombre de crises par type',
+                        data: [5, 3, 2, 1, 4],
+                        backgroundColor: [
+                            '#3498db',
+                            '#e74c3c',
+                            '#f39c12',
+                            '#27ae60',
+                            '#9b59b6'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Répartition des types de crises'
+                        }
+                    }
+                }
+            });
+            
+            // Graphique pour les rapports
+            const ctx3 = document.getElementById('reportChart').getContext('2d');
+            charts.reportChart = new Chart(ctx3, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Crises', 'Médicaments', 'Rendez-vous', 'Patients'],
+                    datasets: [{
+                        data: [seizures.length, medications.length, appointments.length, patients.length],
+                        backgroundColor: [
+                            '#3498db',
+                            '#e74c3c',
+                            '#f39c12',
+                            '#27ae60'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Aperçu des données MedMehdi'
+                        }
+                    }
+                }
+            });
+        }
+        
+        function updateCharts() {
+            if (!charts.seizureChart) return;
+            
+            // Mettre à jour les données des graphiques
+            const seizureCounts = [0, 0, 0, 0, 0, 0]; // 6 derniers mois
+            
+            seizures.forEach(seizure => {
+                const seizureDate = new Date(seizure.date);
+                const month = seizureDate.getMonth();
+                if (month >= 0 && month < 6) {
+                    seizureCounts[month]++;
+                }
+            });
+            
+            charts.seizureChart.data.datasets[0].data = seizureCounts;
+            charts.seizureChart.update();
+            
+            // Mettre à jour le graphique des types de crises
+            const typeCounts = {
+                'tonico-clonique': 0,
+                'absence': 0,
+                'myoclonique': 0,
+                'atone': 0,
+                'partielle': 0
+            };
+            
+            seizures.forEach(seizure => {
+                if (typeCounts[seizure.type] !== undefined) {
+                    typeCounts[seizure.type]++;
+                }
+            });
+            
+            charts.epilepsyChart.data.datasets[0].data = [
+                typeCounts['tonico-clonique'],
+                typeCounts['absence'],
+                typeCounts['myoclonique'],
+                typeCounts['atone'],
+                typeCounts['partielle']
+            ];
+            charts.epilepsyChart.update();
+            
+            // Mettre à jour le graphique des rapports
+            charts.reportChart.data.datasets[0].data = [
+                seizures.length,
+                medications.length,
+                appointments.length,
+                patients.length
+            ];
+            charts.reportChart.update();
+        }
+        
+        // Fonctions utilitaires
+        function formatDate(dateString) {
+            if (!dateString) return '';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('fr-FR');
+        }
+        
+        function getSeizureTypeName(type) {
+            const types = {
+                'tonico-clonique': 'Tonico-clonique généralisée',
+                'absence': 'Absence',
+                'myoclonique': 'Myoclonique',
+                'atone': 'Atonique',
+                'partielle': 'Partielle'
+            };
+            return types[type] || type;
+        }
+        
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            
+            notificationText.textContent = message;
+            notification.className = `notification ${type === 'success' ? '' : 
+                type === 'warning' ? 'notification-warning' : 'notification-danger'}`;
+            notification.classList.remove('hidden');
+            
+            // Masquer automatiquement après 5 secondes
+            setTimeout(() => {
+                notification.classList.add('hidden');
+            }, 5000);
+        }
+        
+        function checkTodaysAppointments() {
+            const today = new Date().toISOString().split('T')[0];
+            const todaysAppointments = appointments.filter(a => a.date === today);
+            
+            if (todaysAppointments.length > 0) {
+                setTimeout(() => {
+                    showNotification(`Vous avez ${todaysAppointments.length} rendez-vous aujourd'hui.`, 'warning');
+                }, 1000);
+            }
+        }
+        
+        // Fonctions pour le scanner
+        function startScanner() {
+            if (!isLoggedIn) {
+                showNotification('Veuillez vous connecter pour utiliser le scanner.', 'warning');
+                return;
+            }
+            
+            // S'assurer qu'on est sur le bon onglet
+            document.querySelector('#scanner .tab-button[data-tab="scanPrescription"]').click();
+            
+            const readerDiv = document.getElementById('reader');
+            const resultDiv = document.getElementById('scanResult');
+            
+            // Initialiser le scanner
+            html5QrCode = new Html5Qrcode("reader");
+            
+            const qrCodeSuccessCallback = (decodedText, decodedResult) => {
+                // Arrêter le scanner
+                html5QrCode.stop().then(() => {
+                    // Afficher le résultat
+                    document.getElementById('scanResultText').textContent = `Code scanné: ${decodedText}`;
+                    resultDiv.style.display = 'block';
+                    
+                    // Simuler des données extraites
+                    simulateScannedData();
+                }).catch(err => {
+                    console.error("Erreur lors de l'arrêt du scanner:", err);
+                });
+            };
+            
+            const config = { fps: 10, qrbox: 250 };
+            
+            html5QrCode.start({ facingMode: "environment" }, config, qrCodeSuccessCallback)
+                .then(() => {
+                    document.getElementById('startScannerBtn').style.display = 'none';
+                    document.getElementById('stopScannerBtn').style.display = 'inline-flex';
+                })
+                .catch(err => {
+                    console.error("Erreur lors du démarrage du scanner:", err);
+                    showNotification('Erreur lors du démarrage du scanner. Vérifiez les permissions de la caméra.', 'danger');
+                });
+        }
+        
+        function stopScanner() {
+            if (html5QrCode) {
+                html5QrCode.stop()
+                    .then(() => {
+                        html5QrCode.clear();
+                        html5QrCode = null;
+                        
+                        document.getElementById('startScannerBtn').style.display = 'inline-flex';
+                        document.getElementById('stopScannerBtn').style.display = 'none';
+                        document.getElementById('scanResult').style.display = 'none';
+                    })
+                    .catch(err => {
+                        console.error("Erreur lors de l'arrêt du scanner:", err);
+                    });
+            }
+        }
+        
+        function simulateScannedData() {
+            // Simuler des données extraites d'une ordonnance
+            document.getElementById('scannedMedicationName').value = 'Valproate de sodium';
+            document.getElementById('scannedMedicationDosage').value = '500mg';
+            document.getElementById('scannedMedicationFrequency').value = '2 fois par jour';
+            document.getElementById('scannedMedicationDuration').value = '3 mois';
+            document.getElementById('scannedMedicationDoctor').value = 'Dr. Martin';
+            document.getElementById('scannedMedicationNotes').value = 'Extrait de l\'ordonnance scannée';
+        }
+        
+        function processScanResult() {
+            // Passer à l'onglet des médicaments
+            document.querySelector('a[href="#medications"]').click();
+            
+            // Activer l'onglet "À partir d'un scan"
+            document.querySelector('#medications .tab-button[data-tab="fromScan"]').click();
+            
+            showNotification('Données du scan transférées vers le formulaire de médicaments.', 'success');
+        }
+        
+        function takePhoto() {
+            if (!isLoggedIn) {
+                showNotification('Veuillez vous connecter pour prendre une photo.', 'warning');
+                return;
+            }
+            
+            showNotification('Fonctionnalité de prise de photo non implémentée dans cette démo. Utilisez "Sélectionner une image".', 'warning');
+        }
+        
+        function takePrescriptionPhoto() {
+            if (!isLoggedIn) {
+                showNotification('Veuillez vous connecter pour prendre une photo.', 'warning');
+                return;
+            }
+            
+            showNotification('Fonctionnalité de prise de photo non implémentée dans cette démo. Utilisez "Sélectionner une image".', 'warning');
+        }
+        
+        function cancelImage() {
+            document.getElementById('imagePreviewContainer').style.display = 'none';
+            document.getElementById('medicationImagePreview').src = '';
+            currentImage = null;
+        }
+        
+        function cancelPrescriptionImage() {
+            document.getElementById('prescriptionImagePreviewContainer').style.display = 'none';
+            document.getElementById('prescriptionImagePreview').src = '';
+            document.getElementById('prescriptionAnalysisResult').style.display = 'none';
+        }
+        
+        function analyzePrescription() {
+            if (!isLoggedIn) {
+                showNotification('Veuillez vous connecter pour analyser une ordonnance.', 'warning');
+                return;
+            }
+            
+            const image = document.getElementById('prescriptionImagePreview').src;
+            
+            if (!image || image === '') {
+                showNotification('Veuillez d\'abord sélectionner une image d\'ordonnance.', 'warning');
+                return;
+            }
+            
+            // Simuler une analyse OCR
+            showNotification('Analyse de l\'ordonnance en cours...', 'success');
+            
+            setTimeout(() => {
+                const analysisResult = document.getElementById('analysisResultContent');
+                analysisResult.innerHTML = `
+                    <p><strong>Résultat de l'analyse :</strong></p>
+                    <ul>
+                        <li><strong>Médecin:</strong> Dr. Jean Martin</li>
+                        <li><strong>Patient:</strong> Marie Dupont</li>
+                        <li><strong>Date:</strong> 20/01/2024</li>
+                        <li><strong>Médicaments détectés:</strong></li>
+                        <ul>
+                            <li>Valproate de sodium 500mg - 2 fois par jour</li>
+                            <li>Levetiracetam 1000mg - 1 fois par jour</li>
+                        </ul>
+                        <li><strong>Durée du traitement:</strong> 3 mois</li>
+                    </ul>
+                    <p><em>Note: Cette analyse est simulée. Dans une version réelle, une technologie OCR serait utilisée.</em></p>
+                `;
+                
+                document.getElementById('prescriptionAnalysisResult').style.display = 'block';
+            }, 2000);
+        }
+        
+        function saveAnalysisResult() {
+            if (!isLoggedIn) {
+                showNotification('Veuillez vous connecter pour enregistrer une analyse.', 'warning');
+                return;
+            }
+            
+            const image = document.getElementById('prescriptionImagePreview').src;
+            
+            if (!image) {
+                showNotification('Aucune image à enregistrer.', 'warning');
+                return;
+            }
+            
+            const prescription = {
+                id: nextId.prescriptions++,
+                date: new Date().toISOString().split('T')[0],
+                doctor: 'Dr. Jean Martin',
+                patient: 'Marie Dupont',
+                medications: ['Valproate de sodium 500mg', 'Levetiracetam 1000mg'],
+                image: image,
+                notes: 'Ordonnance analysée automatiquement'
+            };
+            
+            prescriptions.push(prescription);
+            updatePrescriptionHistory();
+            updateDashboard();
+            
+            // Réinitialiser
+            document.getElementById('prescriptionImagePreviewContainer').style.display = 'none';
+            document.getElementById('prescriptionAnalysisResult').style.display = 'none';
+            document.getElementById('prescriptionImagePreview').src = '';
+            
+            showNotification('Ordonnance analysée et enregistrée avec succès!', 'success');
+        }
+        
+        function saveMedicationImage() {
+            if (!isLoggedIn) {
+                showNotification('Veuillez vous connecter pour enregistrer une image.', 'warning');
+                return;
+            }
+            
+            if (!currentImage) {
+                showNotification('Aucune image sélectionnée.', 'warning');
+                return;
+            }
+            
+            showNotification('Image enregistrée. Associez-la maintenant à un médicament.', 'success');
+            
+            // Activer l'onglet des médicaments
+            document.querySelector('a[href="#medications"]').click();
+        }
+        
+        function updateMedicationImages() {
+            const container = document.getElementById('medicationImagesList');
+            container.innerHTML = '';
+            
+            const medsWithImages = medications.filter(m => m.image);
+            
+            if (medsWithImages.length === 0) {
+                container.innerHTML = '<p class="text-muted">Aucun médicament avec image pour le moment.</p>';
+                return;
+            }
+            
+            medsWithImages.forEach(med => {
+                const card = document.createElement('div');
+                card.className = 'image-card';
+                
+                card.innerHTML = `
+                    <img src="${med.image}" alt="${med.name}">
+                    <div class="image-info">
+                        <h4>${med.name}</h4>
+                        <p>${med.dosage}</p>
+                        <p>${med.frequency}</p>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+        
+        function saveScannedMedication() {
+            if (!isLoggedIn) {
+                showNotification('Veuillez vous connecter pour enregistrer un médicament.', 'warning');
+                return;
+            }
+            
+            const medication = {
+                id: nextId.medications++,
+                name: document.getElementById('scannedMedicationName').value,
+                dosage: document.getElementById('scannedMedicationDosage').value,
+                frequency: document.getElementById('scannedMedicationFrequency').value,
+                start: new Date().toISOString().split('T')[0],
+                end: '',
+                doctor: document.getElementById('scannedMedicationDoctor').value,
+                notes: document.getElementById('scannedMedicationNotes').value,
+                image: null
+            };
+            
+            // Validation
+            if (!medication.name || !medication.dosage) {
+                showNotification('Veuillez remplir le nom et le dosage du médicament.', 'warning');
+                return;
+            }
+            
+            medications.push(medication);
+            updateMedicationTable();
+            updateDashboard();
+            
+            // Réinitialiser les champs
+            document.getElementById('scannedMedicationName').value = '';
+            document.getElementById('scannedMedicationDosage').value = '';
+            document.getElementById('scannedMedicationFrequency').value = '';
+            document.getElementById('scannedMedicationDuration').value = '';
+            document.getElementById('scannedMedicationDoctor').value = '';
+            document.getElementById('scannedMedicationNotes').value = '';
+            
+            showNotification('Médicament scanné enregistré avec succès!', 'success');
+        }
+        
+        function generateReport() {
+            if (!isLoggedIn) {
+                showNotification('Veuillez vous connecter pour générer un rapport.', 'warning');
+                return;
+            }
+            
+            const reportType = document.getElementById('reportType').value;
+            const reportPeriod = document.getElementById('reportPeriod').value;
+            
+            let reportData = {};
+            let title = '';
+            
+            switch(reportType) {
+                case 'seizures':
+                    reportData = seizures;
+                    title = 'Rapport des Crises d\'Épilepsie';
+                    break;
+                case 'medications':
+                    reportData = medications;
+                    title = 'Rapport des Médicaments';
+                    break;
+                case 'appointments':
+                    reportData = appointments;
+                    title = 'Rapport des Rendez-vous';
+                    break;
+                case 'patients':
+                    reportData = patients;
+                    title = 'Rapport des Patients';
+                    break;
+                case 'doctors':
+                    reportData = doctors;
+                    title = 'Rapport des Médecins';
+                    break;
+                case 'prescriptions':
+                    reportData = prescriptions;
+                    title = 'Rapport des Ordonnances';
+                    break;
+            }
+            
+            // Filtrer par période si nécessaire
+            let filteredData = [...reportData];
+            if (reportPeriod === 'custom') {
+                const startDate = document.getElementById('reportStartDate').value;
+                const endDate = document.getElementById('reportEndDate').value;
+                
+                if (startDate && endDate) {
+                    filteredData = filteredData.filter(item => {
+                        const itemDate = item.date || item.start || '';
+                        return itemDate >= startDate && itemDate <= endDate;
+                    });
+                }
+            }
+            
+            // Générer le résumé
+            const summaryDiv = document.getElementById('reportSummary');
+            summaryDiv.innerHTML = `
+                <h3>${title} - ${getPeriodName(reportPeriod)}</h3>
+                <p><strong>Nombre total:</strong> ${filteredData.length}</p>
+                <p><strong>Date de génération:</strong> ${new Date().toLocaleDateString('fr-FR')}</p>
+                <p><strong>Données filtrées:</strong> ${reportPeriod === 'custom' ? 
+                    `Du ${document.getElementById('reportStartDate').value || 'N/A'} au ${document.getElementById('reportEndDate').value || 'N/A'}` : 
+                    getPeriodName(reportPeriod)}</p>
+                <hr>
+                <h4>Détails:</h4>
+                <div style="max-height: 300px; overflow-y: auto;">
+                    <table class="data-table" style="font-size: 0.9rem;">
+                        ${generateReportTable(filteredData, reportType)}
+                    </table>
+                </div>
+            `;
+            
+            showNotification(`Rapport "${title}" généré avec succès!`, 'success');
+        }
+        
+        function getPeriodName(period) {
+            const periods = {
+                'week': 'Cette semaine',
+                'month': 'Ce mois',
+                'quarter': 'Ce trimestre',
+                'year': 'Cette année',
+                'custom': 'Période personnalisée'
+            };
+            return periods[period] || period;
+        }
+        
+        function generateReportTable(data, type) {
+            if (data.length === 0) {
+                return '<tr><td colspan="5" class="text-center">Aucune donnée disponible</td></tr>';
+            }
+            
+            let headers = '';
+            let rows = '';
+            
+            switch(type) {
+                case 'seizures':
+                    headers = '<tr><th>Date</th><th>Type</th><th>Durée</th><th>Intensité</th><th>Déclencheur</th></tr>';
+                    data.forEach(item => {
+                        rows += `<tr>
+                            <td>${formatDate(item.date)} ${item.time}</td>
+                            <td>${getSeizureTypeName(item.type)}</td>
+                            <td>${item.duration} min</td>
+                            <td>${item.intensity}/10</td>
+                            <td>${item.trigger || 'Non spécifié'}</td>
+                        </tr>`;
+                    });
+                    break;
+                    
+                case 'medications':
+                    headers = '<tr><th>Nom</th><th>Dosage</th><th>Fréquence</th><th>Début</th><th>Prescripteur</th></tr>';
+                    data.forEach(item => {
+                        rows += `<tr>
+                            <td>${item.name}</td>
+                            <td>${item.dosage}</td>
+                            <td>${item.frequency}</td>
+                            <td>${formatDate(item.start)}</td>
+                            <td>${item.doctor}</td>
+                        </tr>`;
+                    });
+                    break;
+                    
+                default:
+                    headers = '<tr><th>ID</th><th>Date</th><th>Détails</th></tr>';
+                    data.forEach(item => {
+                        rows += `<tr>
+                            <td>${item.id}</td>
+                            <td>${formatDate(item.date || item.start)}</td>
+                            <td>${JSON.stringify(item).substring(0, 100)}...</td>
+                        </tr>`;
+                    });
+            }
+            
+            return `<thead>${headers}</thead><tbody>${rows}</tbody>`;
+        }
+        
+        function exportReport() {
+            if (!isLoggedIn) {
+                showNotification('Veuillez vous connecter pour exporter un rapport.', 'warning');
+                return;
+            }
+            
+            showNotification('Export PDF simulé. Dans une version réelle, un PDF serait généré.', 'success');
+        }
+        
+        function exportData() {
+            if (!isLoggedIn) {
+                showNotification('Veuillez vous connecter pour exporter des données.', 'warning');
+                return;
+            }
+            
+            const allData = {
+                seizures,
+                medications,
+                doctors,
+                patients,
+                appointments,
+                prescriptions,
+                exportDate: new Date().toISOString(),
+                user: currentUser
+            };
+            
+            const dataStr = JSON.stringify(allData, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = `medmehdi-backup-${new Date().toISOString().split('T')[0]}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            
+            showNotification('Données exportées avec succès!', 'success');
+        }
+        
+        function importData() {
+            if (!isLoggedIn) {
+                showNotification('Veuillez vous connecter pour importer des données.', 'warning');
+                return;
+            }
+            
+            // Créer un input de fichier caché
+            const fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.accept = '.json';
+            
+            fileInput.onchange = function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    try {
+                        const importedData = JSON.parse(event.target.result);
+                        
+                        // Vérifier la structure des données
+                        if (importedData.seizures && importedData.medications) {
+                            if (confirm('Êtes-vous sûr de vouloir importer ces données ? Les données existantes seront remplacées.')) {
+                                seizures = importedData.seizures;
+                                medications = importedData.medications;
+                                doctors = importedData.doctors || doctors;
+                                patients = importedData.patients || patients;
+                                appointments = importedData.appointments || appointments;
+                                prescriptions = importedData.prescriptions || prescriptions;
+                                
+                                // Mettre à jour les ID
+                                nextId.seizures = seizures.length > 0 ? Math.max(...seizures.map(s => s.id)) + 1 : 1;
+                                nextId.medications = medications.length > 0 ? Math.max(...medications.map(m => m.id)) + 1 : 1;
+                                
+                                // Mettre à jour l'interface
+                                updateSeizureTable();
+                                updateMedicationTable();
+                                updateDoctorTable();
+                                updatePatientTable();
+                                updateAppointmentTable();
+                                updatePrescriptionHistory();
+                                updateCharts();
+                                updateDashboard();
+                                
+                                showNotification('Données importées avec succès!', 'success');
+                            }
+                        } else {
+                            showNotification('Format de fichier invalide. Le fichier doit contenir des données MedMehdi.', 'danger');
+                        }
+                    } catch (error) {
+                        showNotification('Erreur lors de la lecture du fichier. Format JSON invalide.', 'danger');
+                    }
+                };
+                reader.readAsText(file);
+            };
+            
+            fileInput.click();
+        }
+        
+        function printData() {
+            if (!isLoggedIn) {
+                showNotification('Veuillez vous connecter pour imprimer des données.', 'warning');
+                return;
+            }
+            
+            showNotification('Impression simulée. Dans une version réelle, les données seraient envoyées à l\'imprimante.', 'success');
+        }
+        
+        // Fonctions de visualisation/édition (stub)
+        function viewSeizure(id) {
+            const seizure = seizures.find(s => s.id === id);
+            if (seizure) {
+                alert(`Détails de la crise #${id}:\n\n` +
+                      `Date: ${formatDate(seizure.date)}\n` +
+                      `Heure: ${seizure.time}\n` +
+                      `Type: ${getSeizureTypeName(seizure.type)}\n` +
+                      `Durée: ${seizure.duration} minutes\n` +
+                      `Intensité: ${seizure.intensity}/10\n` +
+                      `Déclencheur: ${seizure.trigger || 'Non spécifié'}\n` +
+                      `Notes: ${seizure.notes || 'Aucune note'}`);
+            }
+        }
+        
+        function editSeizure(id) {
+            showNotification('Fonctionnalité d\'édition non implémentée dans cette démo.', 'warning');
+        }
+        
+        function viewMedication(id) {
+            const med = medications.find(m => m.id === id);
+            if (med) {
+                alert(`Détails du médicament #${id}:\n\n` +
+                      `Nom: ${med.name}\n` +
+                      `Dosage: ${med.dosage}\n` +
+                      `Fréquence: ${med.frequency}\n` +
+                      `Début: ${formatDate(med.start)}\n` +
+                      `Fin: ${med.end ? formatDate(med.end) : 'En cours'}\n` +
+                      `Prescripteur: ${med.doctor}\n` +
+                      `Notes: ${med.notes || 'Aucune note'}`);
+            }
+        }
+        
+        function editMedication(id) {
+            showNotification('Fonctionnalité d\'édition non implémentée dans cette démo.', 'warning');
+        }
+        
+        function viewDoctor(id) {
+            const doctor = doctors.find(d => d.id === id);
+            if (doctor) {
+                alert(`Détails du médecin #${id}:\n\n` +
+                      `Nom: ${doctor.name}\n` +
+                      `Spécialité: ${doctor.specialty}\n` +
+                      `Téléphone: ${doctor.phone}\n` +
+                      `Email: ${doctor.email}\n` +
+                      `Adresse: ${doctor.address}\n` +
+                      `Notes: ${doctor.notes || 'Aucune note'}`);
+            }
+        }
+        
+        function editDoctor(id) {
+            showNotification('Fonctionnalité d\'édition non implémentée dans cette démo.', 'warning');
+        }
+        
+        function viewPatient(id) {
+            const patient = patients.find(p => p.id === id);
+            if (patient) {
+                alert(`Détails du patient #${id}:\n\n` +
+                      `Nom: ${patient.name}\n` +
+                      `Date de naissance: ${formatDate(patient.birthdate)}\n` +
+                      `Sexe: ${patient.gender}\n` +
+                      `Téléphone: ${patient.phone}\n` +
+                      `Email: ${patient.email}\n` +
+                      `Médecin traitant: ${patient.doctor}\n` +
+                      `Antécédents: ${patient.history || 'Aucun antécédent'}`);
+            }
+        }
+        
+        function editPatient(id) {
+            showNotification('Fonctionnalité d\'édition non implémentée dans cette démo.', 'warning');
+        }
+        
+        function viewAppointment(id) {
+            const appointment = appointments.find(a => a.id === id);
+            if (appointment) {
+                alert(`Détails du rendez-vous #${id}:\n\n` +
+                      `Patient: ${appointment.patient}\n` +
+                      `Médecin: ${appointment.doctor}\n` +
+                      `Date: ${formatDate(appointment.date)}\n` +
+                      `Heure: ${appointment.time}\n` +
+                      `Durée: ${appointment.duration} minutes\n` +
+                      `Type: ${appointment.type}\n` +
+                      `Motif: ${appointment.reason}\n` +
+                      `Notification: ${appointment.notification ? 'Activée' : 'Désactivée'}`);
+            }
+        }
+        
+        function editAppointment(id) {
+            showNotification('Fonctionnalité d\'édition non implémentée dans cette démo.', 'warning');
+        }
+        
+        function viewPrescription(id) {
+            const prescription = prescriptions.find(p => p.id === id);
+            if (prescription) {
+                alert(`Détails de l'ordonnance #${id}:\n\n` +
+                      `Date: ${formatDate(prescription.date)}\n` +
+                      `Médecin: ${prescription.doctor}\n` +
+                      `Patient: ${prescription.patient}\n` +
+                      `Médicaments: ${prescription.medications.join(', ')}\n` +
+                      `Notes: ${prescription.notes || 'Aucune note'}`);
+            }
+        }
+        
+        function deletePrescription(id) {
+            if (!isLoggedIn) {
+                showNotification('Veuillez vous connecter pour supprimer une ordonnance.', 'warning');
+                return;
+            }
+            
+            if (confirm('Êtes-vous sûr de vouloir supprimer cette ordonnance ?')) {
+                prescriptions = prescriptions.filter(p => p.id !== id);
+                updatePrescriptionHistory();
+                updateDashboard();
+                showNotification('Ordonnance supprimée avec succès!', 'success');
+            }
+        }
+    </script>
+</body>
+</html>
